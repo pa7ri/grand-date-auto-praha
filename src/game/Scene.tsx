@@ -1787,7 +1787,7 @@ function ShopInterior({ game }: { game: GameState }) {
       </group>
 
       {/* exit cue toward the shopfront doors */}
-      <FancyText position={[EXIT_DOOR.x, 4.4, EXIT_DOOR.z + 1.4]} size={0.5} color={MS.green}>↓ WAY OUT</FancyText>
+      <FancyText position={[EXIT_DOOR.x, 4.4, EXIT_DOOR.z + 1.4]} size={0.5} color={MS.green}>WAY OUT</FancyText>
     </group>
   );
 }

@@ -386,9 +386,14 @@ function Dialog({ title, body, children }: { title: string; body: string; childr
 function Radar({ px, pz, heading, tx, tz }: { px: number; pz: number; heading: number; tx: number; tz: number }) {
   const R = 60, scale = 0.6;
   const dx = tx - px, dz = tz - pz;
-  const c = Math.cos(-heading), s = Math.sin(-heading);
-  const fx = dx * c - dz * s, fz = dx * s + dz * c; // rotate into player space: fx=right, fz=forward
-  let rx = fx * scale, ry = -fz * scale; // screen: +x right, forward → up (−y)
+  // Project the world-space delta into the player's frame. Forward is
+  // (sin heading, cos heading) — the same vector step() moves the hero along —
+  // and right is (cos heading, -sin heading). The camera sits behind the hero
+  // looking forward, so forward maps to screen-up.
+  const sh = Math.sin(heading), ch = Math.cos(heading);
+  const right = dx * ch - dz * sh;
+  const forward = dx * sh + dz * ch;
+  let rx = right * scale, ry = -forward * scale; // screen: +x right, forward → up (−y)
   const len = Math.hypot(rx, ry);
   if (len > R - 6) { rx = (rx / len) * (R - 6); ry = (ry / len) * (R - 6); }
   const isTheatre = tx === THEATRE.x;
