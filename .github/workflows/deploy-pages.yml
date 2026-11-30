@@ -33,19 +33,19 @@ jobs:
       - name: Build static SPA
         env:
           PAGES_BASE: /${{ github.event.repository.name }}/
-        run: npm run build:pages
+        run: npm run build
 
       # Pages needs index.html; our entry is index.spa.html. Also copy it to
       # 404.html so client-side routing / refreshes fall back to the SPA.
       - name: Prepare Pages output
         run: |
-          mv dist-pages/index.spa.html dist-pages/index.html
-          cp dist-pages/index.html dist-pages/404.html
-          touch dist-pages/.nojekyll
+          mv dist/index.spa.html dist/index.html
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist-pages
+          path: dist
 
   deploy:
     needs: build

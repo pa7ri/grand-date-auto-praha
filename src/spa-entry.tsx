@@ -1,7 +1,5 @@
-// Standalone client entry for the static GitHub Pages build.
-// This bypasses TanStack Start's SSR/Nitro server (which can't run on Pages) and
-// mounts the same router purely in the browser. It does NOT affect the Lovable /
-// Cloudflare build, which keeps using vite.config.ts + src/server.ts.
+// Client entry for the static SPA. Mounts the TanStack Router purely in the
+// browser (no SSR) into #root in index.spa.html.
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
