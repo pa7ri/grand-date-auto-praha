@@ -254,7 +254,7 @@ export const COFFEE_STEPS = [
   "Colocar el portafiltro",
   "Extraer el shot",
   "Espumar la leche",
-  "Verter el arte latte",
+  "Ponte creativo con el art latte",
 ];
 
 // --- Suit menu: one sharp choice is right for date night. ---
