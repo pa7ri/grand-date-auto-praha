@@ -1,0 +1,1489 @@
+{
+  "anchors": {
+    "STATUE": {
+      "x": 7,
+      "z": -91
+    },
+    "START": {
+      "x": 8,
+      "z": -62
+    },
+    "MUSEUM": {
+      "x": 8,
+      "z": -145
+    },
+    "MS_SHOP": {
+      "x": 28,
+      "z": -15
+    },
+    "MS_DOOR": {
+      "x": 23,
+      "z": -15
+    },
+    "JUNCTION": {
+      "x": 6,
+      "z": 50
+    },
+    "STORM": {
+      "x": -33,
+      "z": 55
+    },
+    "ROUNDABOUT": {
+      "x": 90,
+      "z": 54
+    },
+    "BRIDGE": {
+      "x": 405,
+      "z": 56
+    },
+    "THEATRE": {
+      "x": 354,
+      "z": 17
+    }
+  },
+  "tramLines": [
+    {
+      "num": 22,
+      "color": "#c2302a",
+      "speed": 9,
+      "pts": [
+        {
+          "x": 385,
+          "z": 162
+        },
+        {
+          "x": 383,
+          "z": 57
+        },
+        {
+          "x": 146,
+          "z": 55
+        },
+        {
+          "x": 146,
+          "z": -36
+        }
+      ]
+    },
+    {
+      "num": 9,
+      "color": "#c2302a",
+      "speed": 10,
+      "pts": [
+        {
+          "x": 393,
+          "z": -24
+        },
+        {
+          "x": 393,
+          "z": 53
+        },
+        {
+          "x": 151,
+          "z": 50
+        },
+        {
+          "x": 150,
+          "z": -62
+        }
+      ]
+    }
+  ],
+  "island": {
+    "x": 431,
+    "z": 58,
+    "r": 14
+  },
+  "zones": [
+    {
+      "x0": -13,
+      "x1": 23,
+      "z0": -94.5,
+      "z1": 66.5
+    },
+    {
+      "x0": 17.3125,
+      "x1": 408.6875,
+      "z0": 27.03125,
+      "z1": 68.96875
+    },
+    {
+      "x0": -59,
+      "x1": -13,
+      "z0": 51.5,
+      "z1": 66.5
+    },
+    {
+      "x0": 65.5,
+      "x1": 110.5,
+      "z0": 20,
+      "z1": 42
+    },
+    {
+      "x0": 141,
+      "x1": 163,
+      "z0": 9,
+      "z1": 44
+    },
+    {
+      "x0": 330.25,
+      "x1": 385.75,
+      "z0": -3.5,
+      "z1": 49.5
+    },
+    {
+      "x0": -2.5,
+      "x1": 22,
+      "z0": 55.5,
+      "z1": 99
+    }
+  ],
+  "roads": [
+    {
+      "x": 87,
+      "z": -29,
+      "w": 20,
+      "d": 150,
+      "kind": "road"
+    },
+    {
+      "x": -45,
+      "z": -30,
+      "w": 76,
+      "d": 160,
+      "kind": "pavement"
+    },
+    {
+      "x": 50,
+      "z": -31,
+      "w": 62,
+      "d": 148,
+      "kind": "pavement"
+    },
+    {
+      "x": 239,
+      "z": 54,
+      "w": 324,
+      "d": 18,
+      "kind": "road"
+    },
+    {
+      "x": -40,
+      "z": 89,
+      "w": 90,
+      "d": 60,
+      "kind": "pavement"
+    },
+    {
+      "x": 102,
+      "z": 86,
+      "w": 172,
+      "d": 48,
+      "kind": "pavement"
+    },
+    {
+      "x": 150,
+      "z": 6,
+      "w": 16,
+      "d": 96,
+      "kind": "road"
+    },
+    {
+      "x": 285,
+      "z": 115,
+      "w": 186,
+      "d": 102,
+      "kind": "pavement"
+    },
+    {
+      "x": 190,
+      "z": 91,
+      "w": 8,
+      "d": 56,
+      "kind": "road"
+    },
+    {
+      "x": 280,
+      "z": 18,
+      "w": 240,
+      "d": 48,
+      "kind": "pavement"
+    },
+    {
+      "x": 118,
+      "z": -1,
+      "w": 42,
+      "d": 86,
+      "kind": "pavement"
+    },
+    {
+      "x": 389,
+      "z": 108,
+      "w": 18,
+      "d": 90,
+      "kind": "road"
+    },
+    {
+      "x": 18,
+      "z": -124,
+      "w": 234,
+      "d": 10,
+      "kind": "road"
+    }
+  ],
+  "rivers": [
+    {
+      "x": 413,
+      "z": 73,
+      "w": 22,
+      "d": 220
+    },
+    {
+      "x": 450,
+      "z": 56,
+      "w": 18,
+      "d": 190
+    }
+  ],
+  "ramps": [
+    {
+      "x0": 99.875,
+      "x1": 110.125,
+      "zLow": 35.9375,
+      "zHigh": 24.0625,
+      "top": 1.8
+    },
+    {
+      "x0": 380,
+      "x1": 388,
+      "zLow": 24,
+      "zHigh": 16,
+      "top": 1.6
+    }
+  ],
+  "props": [
+    {
+      "type": "bench",
+      "x": 205,
+      "z": 37,
+      "ry": 0
+    },
+    {
+      "type": "bench",
+      "x": 266,
+      "z": 38,
+      "ry": 0
+    },
+    {
+      "type": "tree",
+      "x": 399,
+      "z": 43
+    },
+    {
+      "type": "tree",
+      "x": 377,
+      "z": 31
+    },
+    {
+      "type": "tree",
+      "x": 395,
+      "z": 72
+    },
+    {
+      "type": "tree",
+      "x": 315,
+      "z": 37
+    },
+    {
+      "type": "bench",
+      "x": 366,
+      "z": 32,
+      "ry": 0
+    },
+    {
+      "type": "lamp",
+      "x": 193,
+      "z": 37
+    },
+    {
+      "type": "lamp",
+      "x": 220,
+      "z": 37
+    },
+    {
+      "type": "lamp",
+      "x": 254,
+      "z": 38
+    },
+    {
+      "type": "lamp",
+      "x": 278,
+      "z": 38
+    }
+  ],
+  "shops": [
+    {
+      "x": 28.4,
+      "z": -62,
+      "ry": -1.5707963267948966,
+      "label": "KFC",
+      "color": "#ff8647"
+    },
+    {
+      "x": 28.4,
+      "z": -38,
+      "ry": -1.5707963267948966,
+      "label": "LÉKÁRNA",
+      "color": "#669c35"
+    },
+    {
+      "x": 28.9,
+      "z": 12,
+      "ry": -1.5707963267948966,
+      "label": "ČSOB BANKA",
+      "color": "#00a3d7"
+    },
+    {
+      "x": 72,
+      "z": 65.4,
+      "ry": 3.141592653589793,
+      "label": "POTRAVINY",
+      "color": "#1f6f4a"
+    },
+    {
+      "x": 161,
+      "z": 66.4,
+      "ry": 3.141592653589793,
+      "label": "ATM",
+      "color": "#2a5f8f"
+    },
+    {
+      "x": -14.4,
+      "z": -26,
+      "ry": 1.5707963267948966,
+      "label": "KAVÁRNA DOLCE",
+      "color": "#5a1c00"
+    },
+    {
+      "x": 73.6,
+      "z": 35,
+      "ry": 1.5707963267948966,
+      "label": "KNIHY",
+      "color": "#2a5f8f"
+    }
+  ],
+  "stalls": [
+    {
+      "x": -1,
+      "z": -1,
+      "ry": -1.5707963267948966,
+      "goods": "wine",
+      "sign": "SVAŘÁK",
+      "say": "Svařák? Hot wine, lásko!",
+      "canopy": "#b4302a",
+      "vendor": "#7a2d22"
+    },
+    {
+      "x": -2,
+      "z": 10,
+      "ry": -1.5707963267948966,
+      "goods": "trdelnik",
+      "sign": "TRDELNÍK",
+      "say": "Trdelník, čerstvý!",
+      "canopy": "#1f6f4a",
+      "vendor": "#245a3a"
+    },
+    {
+      "x": -2,
+      "z": 18,
+      "ry": -1.5707963267948966,
+      "goods": "klobasa",
+      "sign": "KLOBÁSA A CHLÉB",
+      "say": "Klobása s chlebem? Big one!",
+      "canopy": "#c9a05a",
+      "vendor": "#5a3620"
+    },
+    {
+      "x": -2,
+      "z": 27,
+      "ry": -1.5707963267948966,
+      "goods": "cocoa",
+      "sign": "HORKÁ ČOKOLÁDA",
+      "say": "Bombardino nebo horká čokoláda?",
+      "canopy": "#2a5f8f",
+      "vendor": "#3a4a7a"
+    },
+    {
+      "x": 11,
+      "z": 0,
+      "ry": 1.5707963267948966,
+      "goods": "gingerbread",
+      "sign": "PERNÍK",
+      "say": "Veselé Vánoce! Gingerbread?",
+      "canopy": "#1f6f4a",
+      "vendor": "#5a3d6a"
+    },
+    {
+      "x": 11,
+      "z": 9,
+      "ry": 1.5707963267948966,
+      "goods": "ornaments",
+      "sign": "OZDOBY",
+      "say": "Handmade ornaments here!",
+      "canopy": "#b4302a",
+      "vendor": "#8a5a2a"
+    },
+    {
+      "x": 11,
+      "z": 18,
+      "ry": 1.5707963267948966,
+      "goods": "globes",
+      "sign": "RUKAVICE & GLÓBY",
+      "say": "Warm mittens, snow globes!",
+      "canopy": "#8a5aa0",
+      "vendor": "#2a5f8f"
+    },
+    {
+      "x": 11,
+      "z": 27,
+      "ry": 1.5707963267948966,
+      "goods": "chestnuts",
+      "sign": "KAŠTANY",
+      "say": "Roasted chestnuts, warm you up!",
+      "canopy": "#b4302a",
+      "vendor": "#3a4a7a"
+    },
+    {
+      "x": 242,
+      "z": 64,
+      "ry": 0,
+      "goods": "chestnuts",
+      "sign": "KAŠTANY",
+      "say": "Horké kaštany!",
+      "canopy": "#1f6f4a",
+      "vendor": "#7a2d22"
+    },
+    {
+      "x": 224,
+      "z": 64,
+      "ry": 0,
+      "goods": "wine",
+      "sign": "SVAŘÁK",
+      "say": "Svařák to warm the walk!",
+      "canopy": "#b4302a",
+      "vendor": "#2a5f8f"
+    },
+    {
+      "x": 233,
+      "z": 64,
+      "ry": 0,
+      "goods": "trdelnik",
+      "sign": "TRDELNÍK",
+      "say": "One for the theatre?",
+      "canopy": "#583400",
+      "vendor": "#245a3a"
+    },
+    {
+      "x": 214,
+      "z": 64,
+      "ry": 0,
+      "goods": "ornaments",
+      "sign": "OZDOBY",
+      "say": "Ozdoby, krásné!",
+      "canopy": "#3a88fe",
+      "vendor": "#5a3d6a"
+    }
+  ],
+  "rinks": [
+    {
+      "x": 63,
+      "z": 50
+    }
+  ],
+  "storms": [
+    {
+      "x0": 383,
+      "x1": 409,
+      "z0": 2.5,
+      "z1": 45.5
+    },
+    {
+      "x0": 370,
+      "x1": 396,
+      "z0": 63,
+      "z1": 131
+    },
+    {
+      "x0": -40,
+      "x1": -10,
+      "z0": 50,
+      "z1": 68
+    },
+    {
+      "x0": -6,
+      "x1": 24,
+      "z0": 66,
+      "z1": 84
+    },
+    {
+      "x0": 175,
+      "x1": 205,
+      "z0": 65,
+      "z1": 83
+    },
+    {
+      "x0": 266,
+      "x1": 296,
+      "z0": 71,
+      "z1": 89
+    },
+    {
+      "x0": 75,
+      "x1": 105,
+      "z0": 18,
+      "z1": 36
+    },
+    {
+      "x0": 136,
+      "x1": 166,
+      "z0": 17,
+      "z1": 35
+    }
+  ],
+  "castle": {
+    "x": 461,
+    "z": 163
+  },
+  "charlesBridge": {
+    "x": 412,
+    "z": 137
+  },
+  "farbank": [
+    {
+      "x": 464,
+      "z": -16,
+      "w": 8,
+      "h": 5,
+      "church": false
+    },
+    {
+      "x": 466,
+      "z": 99,
+      "w": 9,
+      "h": 7,
+      "church": false
+    },
+    {
+      "x": 474,
+      "z": 41,
+      "w": 10,
+      "h": 9,
+      "church": false
+    },
+    {
+      "x": 464,
+      "z": 46,
+      "w": 8,
+      "h": 5,
+      "church": true
+    },
+    {
+      "x": 462,
+      "z": 36,
+      "w": 9,
+      "h": 7,
+      "church": false
+    },
+    {
+      "x": 463,
+      "z": 6,
+      "w": 10,
+      "h": 21,
+      "church": false
+    },
+    {
+      "x": 436,
+      "z": 138,
+      "w": 8,
+      "h": 26,
+      "church": true
+    },
+    {
+      "x": 466,
+      "z": 122,
+      "w": 9,
+      "h": 15,
+      "church": false
+    },
+    {
+      "x": 463,
+      "z": 17,
+      "w": 10,
+      "h": 20,
+      "church": false
+    },
+    {
+      "x": 462,
+      "z": 71,
+      "w": 8,
+      "h": 25,
+      "church": false
+    },
+    {
+      "x": 476,
+      "z": 83,
+      "w": 9,
+      "h": 14,
+      "church": false
+    },
+    {
+      "x": 463,
+      "z": -5,
+      "w": 10,
+      "h": 19,
+      "church": false
+    },
+    {
+      "x": 474,
+      "z": 107,
+      "w": 8,
+      "h": 24,
+      "church": true
+    },
+    {
+      "x": 464,
+      "z": 27,
+      "w": 9,
+      "h": 13,
+      "church": false
+    },
+    {
+      "x": 472,
+      "z": 53,
+      "w": 10,
+      "h": 18,
+      "church": false
+    },
+    {
+      "x": 467,
+      "z": 112,
+      "w": 8,
+      "h": 23,
+      "church": false
+    },
+    {
+      "x": 466,
+      "z": 89,
+      "w": 9,
+      "h": 12,
+      "church": false
+    },
+    {
+      "x": 467,
+      "z": 78,
+      "w": 10,
+      "h": 17,
+      "church": false
+    },
+    {
+      "x": 472,
+      "z": 63,
+      "w": 8,
+      "h": 22,
+      "church": true
+    },
+    {
+      "x": 464,
+      "z": 59,
+      "w": 9,
+      "h": 27,
+      "church": false
+    }
+  ],
+  "specials": [
+    {
+      "name": "GRAND HOTEL EVROPA",
+      "x": -25,
+      "z": -5,
+      "w": 13,
+      "d": 11,
+      "h": 15,
+      "color": "#e8ddc8",
+      "style": "stucco",
+      "ry": 1.5707936732051033,
+      "banner": "HOTEL",
+      "kind": "baroque"
+    },
+    {
+      "name": "PALÁC LUCERNA",
+      "x": 34,
+      "z": 25,
+      "w": 12,
+      "d": 11,
+      "h": 24,
+      "color": "#7c2a00",
+      "style": "stone",
+      "banner": "KINO",
+      "kind": "artnouveau",
+      "ry": 4.71238898038469
+    },
+    {
+      "name": "KAVÁRNA SLAVIA",
+      "x": 361,
+      "z": 80,
+      "w": 19,
+      "d": 19,
+      "h": 18,
+      "color": "#c9a7b0",
+      "style": "stucco",
+      "ry": 3.14159,
+      "banner": "1884",
+      "kind": "artnouveau"
+    },
+    {
+      "name": "Kavarna Adria",
+      "x": 105,
+      "z": 27,
+      "w": 12,
+      "d": 11,
+      "h": 22,
+      "color": "#d29d00",
+      "style": "stone",
+      "banner": "Coffee",
+      "kind": "artnouveau",
+      "ry": 1.5707963267948966
+    },
+    {
+      "name": "Mustek Tower",
+      "x": -28,
+      "z": 32,
+      "w": 20,
+      "d": 20,
+      "h": 22,
+      "color": "#e8ddc8",
+      "style": "stone",
+      "kind": "tower",
+      "banner": "Metro"
+    },
+    {
+      "name": "Narodni Nove",
+      "x": 297,
+      "z": 16,
+      "w": 27,
+      "d": 27,
+      "h": 22,
+      "color": "#232323",
+      "style": "stone",
+      "kind": "church",
+      "banner": "Theather"
+    },
+    {
+      "name": "PILSNER URQUELL",
+      "x": 121,
+      "z": 72,
+      "w": 12,
+      "d": 11,
+      "h": 22,
+      "color": "#e8ddc8",
+      "style": "stone",
+      "banner": "PIVO SPA",
+      "kind": "artnouveau"
+    },
+    {
+      "name": "NEW BUILDING",
+      "x": 231,
+      "z": 77,
+      "w": 8,
+      "d": 8,
+      "h": 22,
+      "color": "#e8ddc8",
+      "style": "stone"
+    }
+  ],
+  "blocks": [
+    {
+      "x": -24,
+      "z": -88,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#c9a7b0",
+      "style": "stucco"
+    },
+    {
+      "x": 34,
+      "z": -87,
+      "w": 11,
+      "d": 11,
+      "h": 25,
+      "color": "#a8c0b2",
+      "style": "stucco"
+    },
+    {
+      "x": -24,
+      "z": -76,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#e2cf9e",
+      "style": "brick"
+    },
+    {
+      "x": 34,
+      "z": -75,
+      "w": 11,
+      "d": 11,
+      "h": 21,
+      "color": "#aebccf",
+      "style": "stone"
+    },
+    {
+      "x": -24,
+      "z": -64,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 34,
+      "z": -62,
+      "w": 11,
+      "d": 11,
+      "h": 26,
+      "color": "#9fb59a",
+      "style": "stone"
+    },
+    {
+      "x": -24,
+      "z": -52,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#d8b878",
+      "style": "stucco"
+    },
+    {
+      "x": 34,
+      "z": -50,
+      "w": 11,
+      "d": 11,
+      "h": 22,
+      "color": "#c9a7b0",
+      "style": "stucco"
+    },
+    {
+      "x": -24,
+      "z": -40,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#a8c0b2",
+      "style": "brick"
+    },
+    {
+      "x": 34,
+      "z": -38,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#e2cf9e",
+      "style": "stone"
+    },
+    {
+      "x": -24,
+      "z": -28,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#aebccf",
+      "style": "stucco"
+    },
+    {
+      "x": 34,
+      "z": -26,
+      "w": 11,
+      "d": 11,
+      "h": 23,
+      "color": "#e8ddc8",
+      "style": "stone"
+    },
+    {
+      "x": -24,
+      "z": -16,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#9fb59a",
+      "style": "stucco"
+    },
+    {
+      "x": 106,
+      "z": 2,
+      "w": 11,
+      "d": 11,
+      "h": 23,
+      "color": "#d8b878",
+      "style": "stucco"
+    },
+    {
+      "x": 34,
+      "z": -3,
+      "w": 11,
+      "d": 11,
+      "h": 26,
+      "color": "#c9a7b0",
+      "style": "brick"
+    },
+    {
+      "x": 265,
+      "z": 77,
+      "w": 11,
+      "d": 11,
+      "h": 23,
+      "color": "#a8c0b2",
+      "style": "stone"
+    },
+    {
+      "x": 36,
+      "z": 12,
+      "w": 14,
+      "d": 14,
+      "h": 22,
+      "color": "#e2cf9e",
+      "style": "stucco"
+    },
+    {
+      "x": -28,
+      "z": 11,
+      "w": 19,
+      "d": 20,
+      "h": 23,
+      "color": "#aebccf",
+      "style": "stone"
+    },
+    {
+      "x": 203,
+      "z": 114,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 309,
+      "z": 76,
+      "w": 33,
+      "d": 11,
+      "h": 23,
+      "color": "#9fb59a",
+      "style": "stucco"
+    },
+    {
+      "x": 161,
+      "z": 72,
+      "w": 11,
+      "d": 11,
+      "h": 23,
+      "color": "#d8b878",
+      "style": "brick"
+    },
+    {
+      "x": 132,
+      "z": 27,
+      "w": 11,
+      "d": 11,
+      "h": 23,
+      "color": "#c9a7b0",
+      "style": "stone"
+    },
+    {
+      "x": 38,
+      "z": 36,
+      "w": 20,
+      "d": 8,
+      "h": 19,
+      "color": "#a8c0b2",
+      "style": "stucco"
+    },
+    {
+      "x": 68,
+      "z": 18,
+      "w": 11,
+      "d": 11,
+      "h": 23,
+      "color": "#e2cf9e",
+      "style": "stone"
+    },
+    {
+      "x": 135,
+      "z": 72,
+      "w": 11,
+      "d": 11,
+      "h": 24,
+      "color": "#aebccf",
+      "style": "stucco"
+    },
+    {
+      "x": 148,
+      "z": 72,
+      "w": 11,
+      "d": 11,
+      "h": 19,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 25,
+      "z": 87,
+      "w": 11,
+      "d": 40,
+      "h": 18,
+      "color": "#ffe4a8",
+      "style": "brick"
+    },
+    {
+      "x": 298,
+      "z": 100,
+      "w": 11,
+      "d": 33,
+      "h": 17,
+      "color": "#d8b878",
+      "style": "stone"
+    },
+    {
+      "x": 36,
+      "z": 71,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#c9a7b0",
+      "style": "stucco"
+    },
+    {
+      "x": 55,
+      "z": 35,
+      "w": 11,
+      "d": 11,
+      "h": 23,
+      "color": "#a8c0b2",
+      "style": "stone"
+    },
+    {
+      "x": 48,
+      "z": 71,
+      "w": 11,
+      "d": 11,
+      "h": 22,
+      "color": "#e2cf9e",
+      "style": "stucco"
+    },
+    {
+      "x": 213,
+      "z": 25,
+      "w": 18,
+      "d": 11,
+      "h": 21,
+      "color": "#aebccf",
+      "style": "stucco"
+    },
+    {
+      "x": 60,
+      "z": 71,
+      "w": 11,
+      "d": 11,
+      "h": 16,
+      "color": "#e8ddc8",
+      "style": "brick"
+    },
+    {
+      "x": 72,
+      "z": 71,
+      "w": 11,
+      "d": 11,
+      "h": 21,
+      "color": "#9fb59a",
+      "style": "stone"
+    },
+    {
+      "x": 84,
+      "z": 71,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#d8b878",
+      "style": "stucco"
+    },
+    {
+      "x": 106,
+      "z": 15,
+      "w": 11,
+      "d": 11,
+      "h": 17,
+      "color": "#c9a7b0",
+      "style": "stone"
+    },
+    {
+      "x": 96,
+      "z": 71,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#a8c0b2",
+      "style": "stucco"
+    },
+    {
+      "x": 68,
+      "z": 35,
+      "w": 11,
+      "d": 11,
+      "h": 23,
+      "color": "#e2cf9e",
+      "style": "stucco"
+    },
+    {
+      "x": 108,
+      "z": 71,
+      "w": 11,
+      "d": 11,
+      "h": 22,
+      "color": "#aebccf",
+      "style": "brick"
+    },
+    {
+      "x": 131,
+      "z": -5,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#e8ddc8",
+      "style": "stone"
+    },
+    {
+      "x": -7,
+      "z": 93,
+      "w": 11,
+      "d": 31,
+      "h": 19,
+      "color": "#9fb59a",
+      "style": "stucco"
+    },
+    {
+      "x": 119,
+      "z": 27,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#d8b878",
+      "style": "stone"
+    },
+    {
+      "x": -54,
+      "z": 71,
+      "w": 11,
+      "d": 11,
+      "h": 15,
+      "color": "#c9a7b0",
+      "style": "stucco"
+    },
+    {
+      "x": -55,
+      "z": 36,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#a8c0b2",
+      "style": "stucco"
+    },
+    {
+      "x": -42,
+      "z": 71,
+      "w": 11,
+      "d": 11,
+      "h": 17,
+      "color": "#e2cf9e",
+      "style": "brick"
+    },
+    {
+      "x": -44,
+      "z": 36,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#aebccf",
+      "style": "stone"
+    },
+    {
+      "x": -30,
+      "z": 71,
+      "w": 11,
+      "d": 11,
+      "h": 19,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 175,
+      "z": 108,
+      "w": 11,
+      "d": 11,
+      "h": 18,
+      "color": "#9fb59a",
+      "style": "stone"
+    },
+    {
+      "x": -18,
+      "z": 72,
+      "w": 11,
+      "d": 11,
+      "h": 15,
+      "color": "#d8b878",
+      "style": "stucco"
+    },
+    {
+      "x": 266,
+      "z": 102,
+      "w": 11,
+      "d": 31,
+      "h": 18,
+      "color": "#c9a7b0",
+      "style": "stucco"
+    },
+    {
+      "x": -6,
+      "z": 71,
+      "w": 11,
+      "d": 11,
+      "h": 17,
+      "color": "#a8c0b2",
+      "style": "brick"
+    },
+    {
+      "x": 183,
+      "z": 25,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 197,
+      "z": 25,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 61,
+      "z": -3,
+      "w": 25,
+      "d": 25,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 105,
+      "z": -11,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 70,
+      "z": -24,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 169,
+      "z": 25,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 169,
+      "z": 11,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 132,
+      "z": 15,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 133,
+      "z": 5,
+      "w": 7,
+      "d": 7,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 248,
+      "z": 77,
+      "w": 20,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 242,
+      "z": 25,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 277,
+      "z": 24,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 229,
+      "z": 25,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 317,
+      "z": 16,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 216,
+      "z": 77,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 203,
+      "z": 82,
+      "w": 11,
+      "d": 22,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 174,
+      "z": 76,
+      "w": 11,
+      "d": 19,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 329,
+      "z": 16,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 339,
+      "z": 76,
+      "w": 21,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 259,
+      "z": 20,
+      "w": 21,
+      "d": 21,
+      "h": 20,
+      "color": "#444444",
+      "style": "stucco"
+    },
+    {
+      "x": 366,
+      "z": 112,
+      "w": 11,
+      "d": 41,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 374,
+      "z": -31,
+      "w": 11,
+      "d": 55,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 175,
+      "z": 94,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 203,
+      "z": 100,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    },
+    {
+      "x": 338,
+      "z": 6,
+      "w": 11,
+      "d": 11,
+      "h": 20,
+      "color": "#e8ddc8",
+      "style": "stucco"
+    }
+  ]
+}
