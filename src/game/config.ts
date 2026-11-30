@@ -5,13 +5,13 @@ export const HER_NAME = "Patri";
 // --- Intro: shown page by page before the game starts (GTA-style briefing). ---
 export const INTRO_PAGES = [
   `Es una nevada tarde de diciembre en Praha. ${HERO_NAME}, estás parado en la Plaza de Wenceslao, con el aliento empañándose por el frío.`,
-  `Esta noche tienes una cita con ${HER_NAME} en el Teatro Nacional — y ya vas tarde.`,
+  `Esta noche tienes una cita con ${HER_NAME} en el Teatro Nacional.`,
   `Antes de ir, necesitas sus galletas favoritas, un buen café y un traje elegante. Sin presión.`,
   `Dicen por ahí que las mejores galletas de la ciudad están en una tienda muy específica. Elige con sabiduría.`,
 ];
 
 // --- Location pick dialog ---
-export const LOCATION_PROMPT = "¿De dónde son las mejores galletas de la ciudad?";
+export const LOCATION_PROMPT = "Aquí no puede haber la menor duda";
 export const LOCATION_WRONG: Record<string, string> = {
   tesco: "¿Tesco? ¿Para una cita? Nunca te dejaría olvidarlo.",
   albert: "Albert está bien para la leche, no para impresionar a nadie.",
@@ -26,16 +26,16 @@ export const SHOP_WELCOME = "Bienvenido a Marks & Spencer. La panadería al fren
 export const BARISTA_NAME = "Lukáš";
 export const WAITRESS_NAME = "Tereza";
 
-// Cookies (bakery shelf) — the waitress greets you here
+// Cookies (bakery shelf) - the waitress greets you here
 export const WAITRESS_INTRO = `${WAITRESS_NAME}: "¡Hola! Todo está recién salido del horno."`;
 export const SWEET_PROMPT = "Elige NUESTROS dos favoritos (uno de él, uno de ella), luego confirma.";
-export const SWEET_WRONG = "No son exactamente sus favoritos — inténtalo de nuevo.";
+export const SWEET_WRONG = "No son exactamente sus favoritos. Inténtalo de nuevo.";
 export const SWEET_DONE = "Cronut de frambuesa y crema de limón Y galletas de chocolate blanco y limón. Se va a derretir. ✓";
 
-// Coffee (La Marzocco) — the newbie barista can't do it, so Marco steps in
+// Coffee (La Marzocco) - the newbie barista can't do it, so Marco steps in
 export const BARISTA_INTRO = `${BARISTA_NAME}: "Ehh... es mi primer día y NO tengo idea de cómo usar esta La Marzocco. ¿Puedes hacerlo tú?!"`;
-export const COFFEE_INTRO = "Muy bien — prepara un latte impecable. Toca los pasos en el orden correcto.";
-export const COFFEE_WRONG = "Eso está fuera de orden — un verdadero barista no lo haría. Empieza de nuevo.";
+export const COFFEE_INTRO = "Muy bien, prepara un latte impecable. Toca los pasos en el orden correcto.";
+export const COFFEE_WRONG = "Eso está fuera de orden. Un verdadero barista no lo haría. Empieza de nuevo.";
 export const COFFEE_DONE = "Un latte perfecto, con hojita y todo. ☕ ✓";
 
 // Suit (fitting room)

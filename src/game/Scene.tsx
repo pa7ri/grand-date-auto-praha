@@ -230,7 +230,7 @@ function SpecialBuilding({ name, x, z, w = 12, d = 11, h = 24, color = "#e8ddc8"
     <group position={[x, 0, z]} rotation-y={ry}>
       <Building x={0} z={0} w={w} d={d} h={h} color={color} style={style} />
       <SpecialRoof kind={kind} w={w} d={d} h={h} />
-      {/* balconies — hotels / art-nouveau / classic */}
+      {/* balconies - hotels / art-nouveau / classic */}
       {(kind === "classic" || kind === "artnouveau" || kind === "baroque") && [h * 0.5, h * 0.72].map((by) => (
         <group key={by} position={[0, by, front]}>
           <mesh position={[0, 0, 0.25]}><boxGeometry args={[w * 0.6, 0.2, 0.9]} /><meshStandardMaterial color="#d7cdb8" roughness={0.9} /></mesh>
@@ -240,18 +240,18 @@ function SpecialBuilding({ name, x, z, w = 12, d = 11, h = 24, color = "#e8ddc8"
           <mesh position={[0, 0.85, 0.6]}><boxGeometry args={[w * 0.6, 0.08, 0.1]} /><meshStandardMaterial color="#b89a4a" metalness={0.6} /></mesh>
         </group>
       ))}
-      {/* rooftop statues — baroque / classic grandeur */}
+      {/* rooftop statues - baroque / classic grandeur */}
       {(kind === "baroque" || kind === "classic") && [-w / 2 + 1, 0, w / 2 - 1].map((sx) => (
         <group key={sx} position={[sx, h + 0.3, front - 0.4]}>
           <mesh position={[0, 0.6, 0]}><boxGeometry args={[0.5, 1.2, 0.5]} /><meshStandardMaterial color="#cfc5ad" roughness={0.9} /></mesh>
           <mesh position={[0, 1.4, 0]}><sphereGeometry args={[0.3, 10, 8]} /><meshStandardMaterial color="#cfc5ad" roughness={0.9} /></mesh>
         </group>
       ))}
-      {/* giant engaged columns — tower / church monumentality */}
+      {/* giant engaged columns - tower / church monumentality */}
       {(kind === "tower" || kind === "church") && [-w / 3, w / 3].map((cx) => (
         <mesh key={cx} position={[cx, h / 2, front - 0.1]}><cylinderGeometry args={[0.5, 0.55, h - 1, 12]} /><meshStandardMaterial color="#e3d8bf" roughness={0.85} /></mesh>
       ))}
-      {/* round rose window — church / art-nouveau */}
+      {/* round rose window - church / art-nouveau */}
       {(kind === "church" || kind === "artnouveau") && (
         <mesh position={[0, h * 0.62, front]}><cylinderGeometry args={[1.1, 1.1, 0.2, 16]} rotation-x={Math.PI / 2} /><meshStandardMaterial color="#8fb4d6" emissive="#4a6b8a" emissiveIntensity={0.3} metalness={0.3} roughness={0.1} /></mesh>
       )}
@@ -374,7 +374,7 @@ function Tram({ game, line }: { game: GameState; line: TramLine }) {
     const p = tramPosOn(line, game.clock);
     if (g.current) { g.current.position.set(p.x, 0, p.z); g.current.rotation.y = p.heading; }
     if (g2.current && twoCars) {
-      const p2 = tramPosOn(line, game.clock - 1.8); // trails well behind — clear gap between wagons
+      const p2 = tramPosOn(line, game.clock - 1.8); // trails well behind - clear gap between wagons
       g2.current.position.set(p2.x, 0, p2.z); g2.current.rotation.y = p2.heading;
     }
   });
@@ -391,7 +391,7 @@ function Tram({ game, line }: { game: GameState; line: TramLine }) {
 }
 
 const RIVER_Y = -8; // the river sits ~2+ floors below the streets
-// Prague Castle + Charles Bridge replica on the far bank — visible backdrop, not accessible.
+// Prague Castle + Charles Bridge replica on the far bank - visible backdrop, not accessible.
 // Fixed far-bank cityscape across the river (stays put; simulates the other side).
 function FarBank() {
   const win = "#ffdf9a";
@@ -444,7 +444,7 @@ function FarBank() {
   );
 }
 
-// Prague Castle — palace wings + St Vitus cathedral with gothic windows & lights. Independently placed.
+// Prague Castle - palace wings + St Vitus cathedral with gothic windows & lights. Independently placed.
 function Castle({ x, z }: { x: number; z: number }) {
   const win = "#ffdf9a";
   return (
@@ -473,7 +473,7 @@ function Castle({ x, z }: { x: number; z: number }) {
         <mesh position={[0, 16, 0]}><coneGeometry args={[3, 5, 12]} /><meshStandardMaterial color="#6a4030" flatShading /></mesh>
         <mesh position={[0, 8, 2.4]}><boxGeometry args={[0.7, 1.4, 0.1]} /><meshStandardMaterial color={win} emissive={win} emissiveIntensity={0.9} /></mesh>
       </group>))}
-      {/* St Vitus Cathedral — twin gothic spires, rose window, flying buttresses */}
+      {/* St Vitus Cathedral - twin gothic spires, rose window, flying buttresses */}
       <group position={[0, 4, -2]}>
         <mesh position={[0, 11, 0]} castShadow><boxGeometry args={[9, 22, 9]} /><meshStandardMaterial color="#b7ad92" roughness={0.85} /></mesh>
         {[-3, 3].map((sx) => (<group key={sx} position={[sx, 22, 2]}>
@@ -494,7 +494,7 @@ function Castle({ x, z }: { x: number; z: number }) {
   );
 }
 
-// Charles Bridge — arched stone deck, gothic end towers, statue row, lanterns. Independently placed.
+// Charles Bridge - arched stone deck, gothic end towers, statue row, lanterns. Independently placed.
 function CharlesBridge({ x, z }: { x: number; z: number }) {
   return (
     <group position={[x, 0, z]}>
@@ -795,7 +795,7 @@ function City({ game }: { game: GameState }) {
       c.fillStyle = grad; c.fillRect(tx - 14, 0, 28, 256);
     }
   }, 60, 60), []);
-  // Regular buildings come from map.json (BLOCKS) — editable in the Map Editor.
+  // Regular buildings come from map.json (BLOCKS) - editable in the Map Editor.
   const blocks = BLOCKS.map((b) => ({ ...b, style: (b.style as FacadeStyle) }));
   return (
     <>
@@ -848,9 +848,9 @@ function City({ game }: { game: GameState }) {
         <mesh position={[0, 0.25, 0]}><cylinderGeometry args={[3.2, 3.4, 0.5, 24]} /><meshStandardMaterial color="#e7edf7" roughness={1} /></mesh>
         {[0, 1, 2].map((k) => <Tree key={k} x={Math.cos(k * 2.1) * 1.4} z={Math.sin(k * 2.1) * 1.4} />)}
       </group>
-      {/* The Vltava — rivers from map.json (editable), with flowing water + its own embankment walls */}
+      {/* The Vltava - rivers from map.json (editable), with flowing water + its own embankment walls */}
       {RIVERS.map((r, i) => <River key={i} {...r} />)}
-      {/* Prague Castle + Charles Bridge across the river (far bank, left of the island) — backdrop */}
+      {/* Prague Castle + Charles Bridge across the river (far bank, left of the island) - backdrop */}
       {/* Prague Castle + Charles Bridge (position editable); fixed far-bank city stays put */}
       <Castle x={CASTLE.x} z={CASTLE.z} />
       <CharlesBridge x={CHARLES_BRIDGE.x} z={CHARLES_BRIDGE.z} />
@@ -872,7 +872,7 @@ function City({ game }: { game: GameState }) {
         {[2, 10, 18].map((px) => <mesh key={px} position={[px, 2.6, -4]}><boxGeometry args={[0.6, 1.6, 0.6]} /><meshStandardMaterial color="#7a7266" /></mesh>)}
         {/* snow on the deck */}
         <mesh position={[12, 2.15, 0]}><boxGeometry args={[40, 0.2, 9]} /><meshStandardMaterial color="#eef3fb" roughness={1} /></mesh>
-        {/* CONSTRUCTION barrier at the near end — bridge is closed */}
+        {/* CONSTRUCTION barrier at the near end - bridge is closed */}
         <group position={[-10, 0, 0]}>
           {[-3, 0, 3].map((bz) => (
             <mesh key={bz} position={[0, 1, bz]} rotation-z={0.0}><boxGeometry args={[0.2, 2, 2.6]} /><meshStandardMaterial color="#e4b33a" /></mesh>
@@ -916,7 +916,7 @@ function City({ game }: { game: GameState }) {
       {TRAM_LINES.map((line, i) => <TramRails key={`r${i}`} line={line} />)}
       {TRAM_LINES.map((line, i) => <Tram key={`t${i}`} game={game} line={line} />)}
       <Museum />
-      {/* busy road right in front of the museum — fast cars L→R; Marco can't cross (barrier below) */}
+      {/* busy road right in front of the museum - fast cars L→R; Marco can't cross (barrier below) */}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.02, -99]} receiveShadow><planeGeometry args={[90, 7]} /><meshStandardMaterial color="#3a4048" roughness={1} polygonOffset polygonOffsetFactor={-2} /></mesh>
       {[0, 0.33, 0.66].map((ph, i) => <Car key={i} from={-44} to={44} z={-97.6} speed={26} phase={ph} color={["#9a2d2d", "#2d4a7a", "#d8c060"][i]!} />)}
       {[0.15, 0.5, 0.82].map((ph, i) => <Car key={`b${i}`} from={-44} to={44} z={-100.4} speed={24} phase={ph} color={["#3a6a4a", "#7a4a2a", "#5a5a66"][i]!} />)}
@@ -1088,7 +1088,7 @@ function Museum() {
       ))}
       <mesh position={[0, 11.8, 10.7]} rotation-x={Math.PI / 2}><torusGeometry args={[2.5, 0.35, 10, 18, Math.PI]} /><meshStandardMaterial color="#b89a4a" metalness={0.7} roughness={0.25} /></mesh>
       {[-0.5, 0.5].map((s) => <mesh key={s} position={[s, 7, 10.85]}><boxGeometry args={[0.12, 1.4, 0.12]} /><meshStandardMaterial color="#d8b24a" metalness={0.8} /></mesh>)}
-      {/* grand staircases flanking the podium — ascend from the plaza up to the entry (y≈6) */}
+      {/* grand staircases flanking the podium - ascend from the plaza up to the entry (y≈6) */}
       {[-10.5, 10.5].map((sx) => (
         <group key={sx} position={[sx, 0, 0]}>
           {Array.from({ length: 12 }).map((_, i) => (
@@ -1145,7 +1145,7 @@ function Museum() {
 }
 
 function StVaclav() {
-  // St Wenceslas on horseback with a lance — bronze, on a tall granite plinth.
+  // St Wenceslas on horseback with a lance - bronze, on a tall granite plinth.
   return (
     <group position={[STATUE.x, 0, STATUE.z]}>
       <mesh position={[0, 2, 0]} castShadow><boxGeometry args={[4, 4, 7]} /><meshStandardMaterial color="#7f8690" roughness={0.7} /></mesh>
@@ -1193,7 +1193,7 @@ function MandS() {
 }
 
 function Theatre() {
-  // National Theatre — in the forecourt to the left; entrance colonnade faces the approach (+z).
+  // National Theatre - in the forecourt to the left; entrance colonnade faces the approach (+z).
   // Group rotated so its −x face (the arcade) points toward +z (the player).
   return (
     <group position={[THEATRE.x, 0, THEATRE.z - 18]} rotation-y={Math.PI / 2}>
@@ -1375,7 +1375,7 @@ function CafeTable({ x, z, ry = 0, seats = [], treat }: {
   );
 }
 
-// Café / coffee bar built around a stylised La Marzocco machine — cafeteria corner.
+// Café / coffee bar built around a stylised La Marzocco machine - cafeteria corner.
 function CoffeeBar() {
   return (
     <group position={[COFFEE_BAR.x, 0, COFFEE_BAR.z - 3]}>
@@ -1386,7 +1386,7 @@ function CoffeeBar() {
       <mesh position={[0, 0.3, 1.22]}><boxGeometry args={[9, 0.5, 0.08]} /><meshStandardMaterial color={MS.green} /></mesh>
       <mesh position={[0, 0.4, 1.35]} rotation-z={Math.PI / 2}><cylinderGeometry args={[0.05, 0.05, 9, 10]} /><meshStandardMaterial color={MS.brass} metalness={0.8} roughness={0.3} /></mesh>
 
-      {/* --- La Marzocco espresso machine (left of the bar) — M&S green livery --- */}
+      {/* --- La Marzocco espresso machine (left of the bar) - M&S green livery --- */}
       <group position={[-2.6, 0, -0.3]} scale={0.95}>
         <mesh position={[0, 2.55, -0.2]} castShadow><boxGeometry args={[3.2, 1.3, 1.5]} /><meshStandardMaterial color="#d7dce3" metalness={0.9} roughness={0.2} /></mesh>
         <mesh position={[-1.65, 2.55, -0.2]}><boxGeometry args={[0.12, 1.2, 1.4]} /><meshStandardMaterial color={MS.green} metalness={0.3} roughness={0.4} /></mesh>
@@ -1433,7 +1433,7 @@ function CoffeeBar() {
         <Text position={[0, -0.45, 0.12]} fontSize={0.2} color="#dce8e0" anchorX="center">Cappuccino · Filtr · Chai</Text>
       </group>
 
-      {/* pendant lights over the bar — cream shades, brass stems */}
+      {/* pendant lights over the bar - cream shades, brass stems */}
       {[-2.4, 0, 2.4].map((x) => (
         <group key={x} position={[x, 5.4, 0.4]}>
           <mesh position={[0, 0.6, 0]}><cylinderGeometry args={[0.01, 0.01, 1.2]} /><meshStandardMaterial color={MS.brass} metalness={0.6} /></mesh>
@@ -1442,7 +1442,7 @@ function CoffeeBar() {
         </group>
       ))}
 
-      {/* bar stools in front of the counter — light wood + green seat */}
+      {/* bar stools in front of the counter - light wood + green seat */}
       {[-2.6, -1.3, 0, 1.3].map((x) => (
         <group key={x} position={[x, 0, 2]}>
           <mesh position={[0, 1.25, 0]} castShadow><cylinderGeometry args={[0.3, 0.3, 0.12, 16]} /><meshStandardMaterial color={MS.green} roughness={0.6} /></mesh>
@@ -1598,7 +1598,7 @@ function ShopInterior({ game }: { game: GameState }) {
         <planeGeometry args={[40, 44]} />
         <meshStandardMaterial color={MS.wall} roughness={1} side={THREE.BackSide} />
       </mesh>
-      {/* outer walls — rendered back-side so the wall between you and the room turns see-through */}
+      {/* outer walls - rendered back-side so the wall between you and the room turns see-through */}
       {[
         { p: [0, 4, -15] as const, a: [40, 8, 0.5] as const },
         { p: [-18, 4, 4] as const, a: [0.5, 8, 44] as const },
@@ -1645,11 +1645,11 @@ function ShopInterior({ game }: { game: GameState }) {
       <mesh position={[0, 4.3, 4]}><boxGeometry args={[10, 0.4, 0.3]} /><meshStandardMaterial color={MS.green} /></mesh>
       <FancyText position={[0, 5, 4]} size={0.42} color={MS.cream} flat>CAFÉ &amp; BAKERY · CLOTHING</FancyText>
 
-      {/* === SPLIT WALL between BAKERY (west) and KÁVÁRNA (east) — low so it reads but never blocks the view === */}
+      {/* === SPLIT WALL between BAKERY (west) and KÁVÁRNA (east) - low so it reads but never blocks the view === */}
       <mesh position={[0, 2, -9.5]}><boxGeometry args={[0.4, 4, 11]} /><meshStandardMaterial color={MS.wallTrim} roughness={0.95} /></mesh>
       <mesh position={[0, 4.1, -9.5]}><boxGeometry args={[0.5, 0.3, 11]} /><meshStandardMaterial color={MS.green} /></mesh>
 
-      {/* ceiling lights — recessed cream panels */}
+      {/* ceiling lights - recessed cream panels */}
       {[-9, 0, 9].map((x) => [-8, 2, 14].map((z) => (
         <mesh key={`${x}:${z}`} position={[x, 7.9, z]}><boxGeometry args={[2.6, 0.08, 1]} /><meshStandardMaterial color={MS.cream} emissive="#fff3d8" emissiveIntensity={0.7} /></mesh>
       )))}
@@ -1717,7 +1717,7 @@ function ShopInterior({ game }: { game: GameState }) {
         </group>
       ))}
 
-      {/* pendant lights over the bakery case — cream + brass */}
+      {/* pendant lights over the bakery case - cream + brass */}
       {[-12, -8].map((x) => (
         <group key={x} position={[x, 5.6, -11]}>
           <mesh position={[0, 0.5, 0]}><cylinderGeometry args={[0.01, 0.01, 1]} /><meshStandardMaterial color={MS.brass} metalness={0.6} /></mesh>
@@ -1743,7 +1743,7 @@ function ShopInterior({ game }: { game: GameState }) {
       {/* === CLOTHING (south room): women / kids / men sections === */}
       <FancyText position={[0, 6.7, 22]} rotateY={Math.PI} size={0.7} color={MS.green} flat>M&amp;S CLOTHING</FancyText>
 
-      {/* MEN'S (west) — includes the suit shelves (the pick station) */}
+      {/* MEN'S (west) - includes the suit shelves (the pick station) */}
       <FancyText position={[-13, 5.6, 6.6]} size={0.4} color={MS.green}>MENSWEAR</FancyText>
       <ClothingRail x={-13} z={9} colors={["#2a3550", "#39414d", "#4a4036", "#5a5a5a"]} />
       <ClothesTable x={-8} z={9.5} colors={["#39414d", "#6b7f74", "#4a4036"]} />
@@ -1760,7 +1760,7 @@ function ShopInterior({ game }: { game: GameState }) {
         ))}
       </group>
       {/* a man browsing menswear */}
-      <NPC x={12} z={15.5} ry={Math.PI} shirt="#6b7f74" pants="#39414d" hair="#2a1c12" heroPos={game.pos} say="Me lo estoy probando — ¡el azul marino se ve elegante!" />
+      <NPC x={12} z={15.5} ry={Math.PI} shirt="#6b7f74" pants="#39414d" hair="#2a1c12" heroPos={game.pos} say="Me lo estoy probando - ¡el azul marino se ve elegante!" />
 
       {/* WOMEN'S (centre) */}
       <FancyText position={[0, 5.6, 6.6]} size={0.4} color={MS.green}>WOMENSWEAR</FancyText>
@@ -1776,7 +1776,7 @@ function ShopInterior({ game }: { game: GameState }) {
       {/* a shopper browsing down the clothing aisle */}
       <WalkingNPC a={[5, 16]} b={[5, 9]} shirt="#8a5a6a" pants="#39414d" hair="#3b2717" speed={1.3} />
 
-      {/* fitting room booth (decor — try it on) in the back-east corner */}
+      {/* fitting room booth (decor - try it on) in the back-east corner */}
       <group position={[FITTING_ROOM.x, 0, FITTING_ROOM.z]}>
         <mesh position={[0, 3, -1.5]}><boxGeometry args={[4, 6, 0.3]} /><meshStandardMaterial color={MS.wallTrim} /></mesh>
         <mesh position={[2, 3, 0]}><boxGeometry args={[0.3, 6, 3]} /><meshStandardMaterial color={MS.wallTrim} /></mesh>
@@ -1835,7 +1835,7 @@ export function World({ game, input, onReady }: { game: GameState; input: { curr
           <hemisphereLight args={["#6a5f70", "#1a1620", 0.22]} />
           <directionalLight position={[-40, 50, 30]} intensity={0.35} color="#9fb0d8" castShadow shadow-mapSize={[2048, 2048]}
             shadow-camera-left={-80} shadow-camera-right={80} shadow-camera-top={80} shadow-camera-bottom={-80} />
-          {/* low ambient — the light reads as coming from the lamps & Christmas glow */}
+          {/* low ambient - the light reads as coming from the lamps & Christmas glow */}
           <pointLight position={[4, 10, -12]} intensity={1.1} color="#ffcf7a" distance={60} decay={1.5} />
           <pointLight position={[4, 10, 20]} intensity={0.9} color="#ffd89a" distance={70} decay={1.5} />
           <pointLight position={[82, 10, 40]} intensity={0.8} color="#ffdca8" distance={70} decay={1.6} />
@@ -1852,7 +1852,7 @@ export function World({ game, input, onReady }: { game: GameState; input: { curr
           {game.stage === "run" && <Marker x={THEATRE.x} z={THEATRE.z} color="#ff4fa0" />}
         </>
       )}
-      <Person groupRef={hero} speedRef={speed} shirt={suited ? "#1d2230" : "#d9534a"} pants={suited ? "#1d2230" : "#3b5b8c"} />
+      <Person groupRef={hero} speedRef={speed} shirt={suited ? "#162447" : "#d9534a"} pants={suited ? "#162447" : "#3b5b8c"} />
       {inside && !game.got.cookies && <Marker x={BAKERY_SHELF.x} z={BAKERY_SHELF.z} color="#ffd23f" />}
       {inside && game.got.cookies && !game.got.coffee && <Marker x={COFFEE_BAR.x} z={COFFEE_BAR.z} color="#ffd23f" />}
       {inside && game.got.cookies && game.got.coffee && !game.got.suit && <Marker x={SUIT_RACK.x} z={SUIT_RACK.z} color="#ffd23f" />}

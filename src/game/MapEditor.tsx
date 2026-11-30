@@ -164,8 +164,8 @@ export default function MapEditor() {
     setMapJSON(json); // always keep a copy for copy/download fallback
     try {
       const res = await fetch("/__savemap", { method: "POST", body: json });
-      setStatus(res.ok ? "saved ✓ (reload to apply)" : "dev save failed — use Copy/Download below");
-    } catch { setStatus("no dev server — use Copy/Download below"); }
+      setStatus(res.ok ? "saved ✓ (reload to apply)" : "dev save failed - use Copy/Download below");
+    } catch { setStatus("no dev server - use Copy/Download below"); }
   };
   const download = () => {
     const payload = { anchors, tramLines, island, zones, roads, rivers, ramps, props, shops, stalls, rinks, storms, castle, charlesBridge: cbridge, farbank, specials, blocks };
@@ -190,7 +190,7 @@ export default function MapEditor() {
       <div className="flex max-h-full gap-3 overflow-auto rounded-lg bg-[#1b2230] p-3 text-white">
         <div>
           <div className="mb-2 flex items-center justify-between gap-3">
-            <b className="text-sm">Map editor — drag to move · wheel on empty = zoom · drag empty = pan</b>
+            <b className="text-sm">Map editor - drag to move · wheel on empty = zoom · drag empty = pan</b>
             <div className="flex items-center gap-2">
               <span className="text-[11px] text-emerald-300">{status}</span>
               <button className="rounded bg-teal-700 px-2 py-0.5 text-xs" onClick={() => setZones((z) => [...z, { x0: 0, x1: 20, z0: 0, z1: 20 }])}>+ zone</button>
@@ -218,7 +218,7 @@ export default function MapEditor() {
                   ]);
                   setTramLines([{ num: 22, color: "#c2302a", speed: 9, pts: [{ x: 20, z: 52 }, { x: 146, z: 52 }] }]);
                   setAnchors((a) => ({ ...a, ROUNDABOUT: { x: 78, z: 60 }, THEATRE: { x: 144, z: 46 }, STORM: { x: -72, z: 60 } }));
-                  setStatus("zones/tram reset — press Save");
+                  setStatus("zones/tram reset - press Save");
                 }}>Reset zones</button>
               <button className="rounded bg-white/15 px-2 py-0.5 text-xs" onClick={() => setView((v) => ({ ...v, zoom: Math.min(4, v.zoom * 1.2) }))}>zoom +</button>
               <button className="rounded bg-white/15 px-2 py-0.5 text-xs" onClick={() => setView((v) => ({ ...v, zoom: Math.max(0.35, v.zoom / 1.2) }))}>zoom −</button>
@@ -237,7 +237,7 @@ export default function MapEditor() {
               const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
               setView((v) => ({ ...v, zoom: Math.max(0.35, Math.min(4, v.zoom * factor)) }));
             }}>
-            {/* walkable zones — drag body to move, drag the square handle to resize */}
+            {/* walkable zones - drag body to move, drag the square handle to resize */}
             {zones.map((r, i) => (
               <g key={i}>
                 <rect x={sx(r.x0)} y={sz(r.z0)} width={sx(r.x1) - sx(r.x0)} height={sz(r.z1) - sz(r.z0)}
@@ -249,7 +249,7 @@ export default function MapEditor() {
                   onPointerDown={(e) => { e.stopPropagation(); setZones((zs) => zs.filter((_, k) => k !== i)); }}>✕</text>
               </g>
             ))}
-            {/* storm "don't go this way" zones — drag body, corner to resize, ✕ to delete */}
+            {/* storm "don't go this way" zones - drag body, corner to resize, ✕ to delete */}
             {storms.map((r, i) => (
               <g key={i}>
                 <rect x={sx(r.x0)} y={sz(r.z0)} width={sx(r.x1) - sx(r.x0)} height={sz(r.z1) - sz(r.z0)}
@@ -262,7 +262,7 @@ export default function MapEditor() {
                 <text x={(sx(r.x0) + sx(r.x1)) / 2} y={(sz(r.z0) + sz(r.z1)) / 2} fontSize={8} fill="#cfe0f5" textAnchor="middle">❄ storm</text>
               </g>
             ))}
-            {/* rivers — drag body, drag corner handle to resize */}
+            {/* rivers - drag body, drag corner handle to resize */}
             {rivers.map((r, i) => (
               <g key={i}>
                 <rect x={sx(r.x - r.w / 2)} y={sz(r.z - r.d / 2)} width={rpx(r.w)} height={rpx(r.d)}
@@ -272,7 +272,7 @@ export default function MapEditor() {
                   onPointerDown={(e) => { e.stopPropagation(); drag.current = { kind: "riverCorner", i }; }} />
               </g>
             ))}
-            {/* road / pavement strips — drag body, drag corner to resize */}
+            {/* road / pavement strips - drag body, drag corner to resize */}
             {roads.map((r, i) => (
               <g key={i}>
                 <rect x={sx(r.x - r.w / 2)} y={sz(r.z - r.d / 2)} width={rpx(r.w)} height={rpx(r.d)}
@@ -282,7 +282,7 @@ export default function MapEditor() {
                   onPointerDown={(e) => { e.stopPropagation(); drag.current = { kind: "roadSize", i }; }} />
               </g>
             ))}
-            {/* ramps (walkable stairs) — drag body, drag handle to resize */}
+            {/* ramps (walkable stairs) - drag body, drag handle to resize */}
             {ramps.map((r, i) => (
               <g key={i}>
                 <rect x={sx(r.x0)} y={sz(Math.min(r.zLow, r.zHigh))} width={sx(r.x1) - sx(r.x0)} height={Math.abs(sz(r.zHigh) - sz(r.zLow))}
@@ -293,7 +293,7 @@ export default function MapEditor() {
                 <text x={sx(r.x0) + 2} y={sz(Math.min(r.zLow, r.zHigh)) + 10} fontSize={8} fill="#e4a860">ramp↑{r.top}</text>
               </g>
             ))}
-            {/* regular buildings — draggable, wheel to resize */}
+            {/* regular buildings - draggable, wheel to resize */}
             {blocks.map((b, i) => (
               <g key={i} transform={`translate(${sx(b.x)},${sz(b.z)})`} className="cursor-grab"
                 onPointerDown={(e) => { e.stopPropagation(); drag.current = { kind: "block", i }; setSelBlock(i); setSel(null); }}
@@ -310,7 +310,7 @@ export default function MapEditor() {
             <circle cx={sx(island.x + island.r)} cy={sz(island.z)} r={4} fill="#8ed68e" className="cursor-ew-resize"
               onPointerDown={(e) => { e.stopPropagation(); drag.current = { kind: "islandEdge" }; }} />
             <text x={sx(island.x)} y={sz(island.z) - rpx(island.r) - 3} fontSize={8} fill="#8ed68e" textAnchor="middle">island</text>
-            {/* placed props: trees (green dots) + benches (brown squares) — drag; click selects to delete */}
+            {/* placed props: trees (green dots) + benches (brown squares) - drag; click selects to delete */}
             {props.map((p, i) => p.type === "tree" ? (
               <circle key={i} cx={sx(p.x)} cy={sz(p.z)} r={4} fill="#3fae5a" stroke={selProp === i ? "#fff" : "#1c5a2c"} strokeWidth={selProp === i ? 2 : 1}
                 className="cursor-grab" onPointerDown={(e) => { e.stopPropagation(); drag.current = { kind: "prop", i }; setSelProp(i); }} />
@@ -321,37 +321,37 @@ export default function MapEditor() {
               <rect key={i} x={sx(p.x) - 4} y={sz(p.z) - 3} width={8} height={6} fill="#9a6a3a" stroke={selProp === i ? "#fff" : "#4a3222"} strokeWidth={selProp === i ? 2 : 1}
                 className="cursor-grab" onPointerDown={(e) => { e.stopPropagation(); drag.current = { kind: "prop", i }; setSelProp(i); }} />
             ))}
-            {/* shopfronts — drag to move; attach to a building from the panel */}
+            {/* shopfronts - drag to move; attach to a building from the panel */}
             {shops.map((s, i) => (
               <rect key={i} x={sx(s.x) - 5} y={sz(s.z) - 5} width={10} height={10} transform={`rotate(45 ${sx(s.x)} ${sz(s.z)})`}
                 fill={s.color} stroke={selShop === i ? "#fff" : "#000"} strokeWidth={selShop === i ? 2 : 1}
                 className="cursor-grab" onPointerDown={(e) => { e.stopPropagation(); drag.current = { kind: "shop", i }; setSelShop(i); }} />
             ))}
-            {/* market stalls — drag to move; edit goods/sign in the panel */}
+            {/* market stalls - drag to move; edit goods/sign in the panel */}
             {stalls.map((s, i) => (
               <rect key={i} x={sx(s.x) - 5} y={sz(s.z) - 5} width={10} height={10}
                 fill={s.canopy} stroke={selStall === i ? "#fff" : "#1c2a1c"} strokeWidth={selStall === i ? 2 : 1}
                 className="cursor-grab" onPointerDown={(e) => { e.stopPropagation(); drag.current = { kind: "stall", i }; setSelStall(i); }} />
             ))}
-            {/* ice rinks (with penguin) — drag to move */}
+            {/* ice rinks (with penguin) - drag to move */}
             {rinks.map((r, i) => (
               <ellipse key={i} cx={sx(r.x)} cy={sz(r.z)} rx={rpx(10)} ry={rpx(7)}
                 fill="#bfe8f055" stroke={selRink === i ? "#fff" : "#7fc6da"} strokeWidth={selRink === i ? 2 : 1}
                 className="cursor-grab" onPointerDown={(e) => { e.stopPropagation(); drag.current = { kind: "rink", i }; setSelRink(i); }} />
             ))}
-            {/* Prague Castle marker — drag to move */}
+            {/* Prague Castle marker - drag to move */}
             <g transform={`translate(${sx(castle.x)},${sz(castle.z)})`} className="cursor-grab"
               onPointerDown={(e) => { e.stopPropagation(); drag.current = { kind: "castle" }; }}>
               <rect x={-6} y={-6} width={12} height={12} transform="rotate(45)" fill="#b58adbaa" stroke="#000" strokeWidth={1} />
               <text x={9} y={3} fontSize={9} fill="#d8b4f5">castle</text>
             </g>
-            {/* Charles Bridge marker — drag to move (separate from castle) */}
+            {/* Charles Bridge marker - drag to move (separate from castle) */}
             <g transform={`translate(${sx(cbridge.x)},${sz(cbridge.z)})`} className="cursor-grab"
               onPointerDown={(e) => { e.stopPropagation(); drag.current = { kind: "cbridge" }; }}>
               <rect x={-6} y={-3} width={12} height={6} fill="#c7b79aaa" stroke="#000" strokeWidth={1} />
               <text x={9} y={3} fontSize={9} fill="#d8c6a2">bridge</text>
             </g>
-            {/* far-bank buildings — drag to move, wheel to change height */}
+            {/* far-bank buildings - drag to move, wheel to change height */}
             {farbank.map((b, i) => (
               <rect key={i} x={sx(b.x) - rpx(b.w / 2)} y={sz(b.z) - rpx(b.w / 2)} width={rpx(b.w)} height={rpx(b.w)}
                 fill={b.church ? "#9a8f74aa" : "#8fa0b8aa"} stroke={selFarb === i ? "#fff" : "#000"} strokeWidth={selFarb === i ? 2 : 0.5}
@@ -359,7 +359,7 @@ export default function MapEditor() {
                 onPointerDown={(e) => { e.stopPropagation(); drag.current = { kind: "farb", i }; setSelFarb(i); }}
                 onWheel={(e) => { e.stopPropagation(); setFarbank((bs) => bs.map((bb, k) => (k === i ? { ...bb, h: Math.max(3, bb.h + (e.deltaY < 0 ? 2 : -2)) } : bb))); }} />
             ))}
-            {/* tram lines — polyline + draggable waypoints */}
+            {/* tram lines - polyline + draggable waypoints */}
             {tramLines.map((l, li) => (
               <g key={li}>
                 <polyline points={l.pts.map((p) => `${sx(p.x)},${sz(p.z)}`).join(" ")} fill="none"
@@ -436,7 +436,7 @@ export default function MapEditor() {
               <button className="rounded bg-red-600 px-2 py-0.5" onClick={() => { setSpecials((ss) => ss.filter((_, i) => i !== sel)); setSel(null); }}>delete</button>
             </div>
             <button className="rounded bg-white/15 px-2 py-0.5" onClick={() => { setSpecials((ss) => [...ss, { name: "NEW BUILDING", x: 0, z: 0, w: 12, d: 11, h: 22, color: "#e8ddc8", style: "stone" }]); setSel(specials.length); }}>+ add building</button>
-            <p className="text-[10px] text-white/40">Buildings carry their collider — moving one moves what blocks Marco. Save, then reload.</p>
+            <p className="text-[10px] text-white/40">Buildings carry their collider - moving one moves what blocks Marco. Save, then reload.</p>
           </div>
         )}
 
@@ -488,7 +488,7 @@ export default function MapEditor() {
             </label>
             <input type="color" value={tramLines[selLine]!.color}
               onChange={(e) => setTramLines((ls) => ls.map((l, i) => (i === selLine ? { ...l, color: e.target.value } : l)))} />
-            <p className="text-[10px] text-white/50">{tramLines[selLine]!.pts.length} stops — drag the cyan dots. Add a stop to make it turn.</p>
+            <p className="text-[10px] text-white/50">{tramLines[selLine]!.pts.length} stops - drag the cyan dots. Add a stop to make it turn.</p>
             <div className="flex gap-2">
               <button className="rounded bg-white/15 px-2 py-0.5" onClick={() => setTramLines((ls) => ls.map((l, i) => { if (i !== selLine) return l; const last = l.pts[l.pts.length - 1]!; return { ...l, pts: [...l.pts, { x: last.x + 20, z: last.z }] }; }))}>+ stop</button>
               <button className="rounded bg-red-600 px-2 py-0.5" onClick={() => { setTramLines((ls) => ls.filter((_, i) => i !== selLine)); setSelLine(null); }}>delete</button>

@@ -101,7 +101,7 @@ export default function Game() {
   function tryInteract() {
     const near = nearStation();
     if (!near) return;
-    if (near === "exit") { exitShop(game); game.toast = `¡Corre al Teatro Nacional — ${HER_NAME} te está esperando!`; game.toastT = 3; return; }
+    if (near === "exit") { exitShop(game); game.toast = `¡Corre al Teatro Nacional, ${HER_NAME} te está esperando!`; game.toastT = 3; return; }
     setLine("");
     if (near === "coffee") {
       // shuffle the step cards for the drag-and-drop puzzle
@@ -136,13 +136,13 @@ export default function Game() {
         <div className="pointer-events-none absolute left-4 top-4 max-w-xs rounded-md bg-hud-panel p-3 text-hud">
           <div className="gta-title text-xl text-hud-money">Misión {mission} de 3</div>
           {game.stage === "pick-location" && <p className="mt-1 text-sm">Encuentra las mejores galletas de la ciudad.</p>}
-          {game.stage === "shopping" && <p className="mt-1 text-sm">Llega a Marks &amp; Spencer — camina hacia el marcador de la puerta.</p>}
+          {game.stage === "shopping" && <p className="mt-1 text-sm">Llega a Marks &amp; Spencer: camina hacia el marcador de la puerta.</p>}
           {game.stage === "inside" && (
             <ul className="mt-1 text-sm">
               {ITEMS.map((i) => <li key={i.id} className={game.got[i.id] ? "line-through opacity-60" : ""}>{game.got[i.id] ? "✓" : "○"} {i.label}</li>)}
             </ul>
           )}
-          {game.stage === "run" && <p className="mt-1 text-sm">¡Corre al Teatro Nacional — {HER_NAME} te espera con su vestido verde oscuro!</p>}
+          {game.stage === "run" && <p className="mt-1 text-sm">¡Corre al Teatro Nacional! {HER_NAME} te espera con su vestido verde oscuro.</p>}
         </div>
       )}
 
@@ -153,7 +153,7 @@ export default function Game() {
       {/* Snowstorm freeze vignette on the wrong turn */}
       {game.freezing > 0.02 && (
         <div className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(circle, transparent ${60 - game.freezing * 45}%, rgba(200,224,255,${game.freezing * 0.85}) 100%)` }}>
-          {game.freezing > 0.5 && <div className="absolute inset-x-0 top-1/3 text-center gta-title text-3xl text-hud gta-stroke">❄ DEMASIADO FRÍO — ¡REGRESA! ❄</div>}
+          {game.freezing > 0.5 && <div className="absolute inset-x-0 top-1/3 text-center gta-title text-3xl text-hud gta-stroke">❄ DEMASIADO FRÍO, ¡REGRESA! ❄</div>}
         </div>
       )}
 
@@ -190,7 +190,7 @@ export default function Game() {
               else { beginShopping(game); setPanel({ kind: "location" }); }
             }}
           >
-            {introPage < INTRO_PAGES.length - 1 ? "Siguiente ▶" : "¡Vamos!"}
+            {introPage < INTRO_PAGES.length - 1 ? "Siguiente" : "¡Vamos!"}
           </button>
           {introPage === 0 && <p className="mt-4 text-xs text-hud opacity-60">W/↑ caminar · A/D girar · Shift correr · E interactuar</p>}
         </Screen>
@@ -220,7 +220,7 @@ export default function Game() {
 
       {/* === Sweets: image-driven select/deselect grid, then confirm === */}
       {panel.kind === "sweets" && (
-        <Dialog title="Panadería M&S — dulces" body={line || SWEET_PROMPT}>
+        <Dialog title="Panadería M&S: dulces" body={line || SWEET_PROMPT}>
           {game.cookiesPicked.length === 0 && !line && (
             <p className="mb-1 rounded bg-black/20 p-2 text-xs italic text-hud">{WAITRESS_INTRO}</p>
           )}
@@ -312,7 +312,7 @@ export default function Game() {
 
       {/* === Suit pick (at the menswear suit shelves) === */}
       {panel.kind === "suit" && (
-        <Dialog title="Ropa de caballero — trajes" body={line || SUIT_PROMPT}>
+        <Dialog title="Ropa de caballero: trajes" body={line || SUIT_PROMPT}>
           {SUITS.map((s) => (
             <button
               key={s.id}
@@ -349,7 +349,7 @@ export default function Game() {
               <p className="mx-auto mt-6 max-w-md text-lg text-hud">{ENDING_PAGES[endPage]}</p>
               <p className="mt-3 text-xs text-hud opacity-60">{endPage + 1} / {ENDING_PAGES.length}</p>
               <button className="hud-cta mt-5" onClick={() => setEndPage((p) => p + 1)}>
-                {endPage < ENDING_PAGES.length - 1 ? "Siguiente ▶" : "❤"}
+                {endPage < ENDING_PAGES.length - 1 ? "Siguiente" : "❤"}
               </button>
             </>
           ) : (
@@ -387,7 +387,7 @@ function Radar({ px, pz, heading, tx, tz }: { px: number; pz: number; heading: n
   const R = 60, scale = 0.6;
   const dx = tx - px, dz = tz - pz;
   // Project the world-space delta into the player's frame. Forward is
-  // (sin heading, cos heading) — the same vector step() moves the hero along —
+  // (sin heading, cos heading) - the same vector step() moves the hero along -
   // and right is (cos heading, -sin heading). The camera sits behind the hero
   // looking forward, so forward maps to screen-up.
   const sh = Math.sin(heading), ch = Math.cos(heading);

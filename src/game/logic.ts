@@ -32,7 +32,7 @@ export const BLOCKS: Block[] = OV.blocks ?? [];
 export const WALK = 7;
 export const SPRINT = 13;
 export const TURN = 2.8;
-// Timer for the run (M&S exit → theatre). 75s — a relaxed but still-ticking dash.
+// Timer for the run (M&S exit → theatre). 75s - a relaxed but still-ticking dash.
 export const RUN_SECONDS = 75;
 export const PICK_RADIUS = 2.6;
 export const INTERACT_RADIUS = 3.2;
@@ -61,7 +61,7 @@ export type Prop = { type: "tree" | "bench" | "lamp"; x: number; z: number; ry?:
 export const PROPS: Prop[] = (OV.props as Prop[] | undefined) ?? [];
 export type River = { x: number; z: number; w: number; d: number };
 export const RIVERS: River[] = (OV.rivers as River[] | undefined) ?? [{ x: 230, z: 60, w: 150, d: 320 }];
-// Ground-floor shopfronts (bar/bank/atm/shop) — placed freely or attached to a building facade.
+// Ground-floor shopfronts (bar/bank/atm/shop) - placed freely or attached to a building facade.
 export type Shop = { x: number; z: number; ry: number; label: string; color: string };
 export const SHOPS: Shop[] = (OV.shops as Shop[] | undefined) ?? [
   { x: 22, z: -66, ry: -Math.PI / 2, label: "BAR", color: "#b4302a" },
@@ -91,7 +91,7 @@ export const STALLS: Stall[] = (OV.stalls as Stall[] | undefined) ?? [
   { x: 126, z: 50, ry: 0, goods: "ornaments", sign: "OZDOBY", say: "Ozdoby, krásné!", canopy: "#1f6f4a", vendor: "#5a3d6a" },
 ];
 
-// Ice rinks (with a penguin ticket-taker) — editable in the Map Editor.
+// Ice rinks (with a penguin ticket-taker) - editable in the Map Editor.
 export type Rink = { x: number; z: number };
 export const RINKS: Rink[] = (OV.rinks as Rink[] | undefined) ?? [{ x: 82, z: 34 }];
 
@@ -109,7 +109,7 @@ export const WALKERS: Walker[] = (OV.walkers as Walker[] | undefined) ?? [
   { ax: 100, az: 57, bx: 140, bz: 57, shirt: "#8a5a2a", pants: "#39414d", hair: "#2a1c12", speed: 1.0 },
 ];
 
-// Snowstorm "don't go this way" regions — rectangles. Entering one freezes you back.
+// Snowstorm "don't go this way" regions - rectangles. Entering one freezes you back.
 export type Storm = { x0: number; x1: number; z0: number; z1: number };
 export const STORMS: Storm[] = (OV.storms as Storm[] | undefined) ?? [{ x0: -82, x1: -2, z0: 52, z1: 68 }];
 // Prague Castle + Charles Bridge backdrop position (editable in the Map Editor).
@@ -119,7 +119,7 @@ export const CHARLES_BRIDGE = OV.charlesBridge ?? { x: 470, z: 0 };
 export type FarB = { x: number; z: number; w: number; h: number; church?: boolean };
 export const FARBANK: FarB[] = (OV.farbank as FarB[] | undefined) ?? (() => {
   const b: FarB[] = [];
-  // mostly uniform low houses — max 4 floors (~12u); a rare church breaks the line
+  // mostly uniform low houses - max 4 floors (~12u); a rare church breaks the line
   for (let i = 0; i < 20; i++) {
     const row = i % 5, col = Math.floor(i / 5);
     const church = i % 7 === 0 && col > 0;
@@ -275,7 +275,7 @@ export function inZones(p: Vec, zones = ZONES) {
 export type Circle = { x: number; z: number; r: number };
 // Oriented box obstacle (buildings): center, half-extents, rotation. Using the true footprint
 // (not a circumscribed circle) means a wide-but-shallow building blocks only its real wall,
-// leaving the free street beside it walkable — no phantom wall across the corridor.
+// leaving the free street beside it walkable - no phantom wall across the corridor.
 export type Box = { x: number; z: number; hw: number; hd: number; rot: number };
 export const OBSTACLE_BOXES: Box[] = (() => {
   const boxes: Box[] = [];
@@ -287,12 +287,12 @@ export const OBSTACLE_BOXES: Box[] = (() => {
     const r = Math.hypot(b.w, b.d) / 2 + 0.5; // circumscribed radius, for the cheap zone test only
     if (touchesZone(b.x, b.z, r)) boxes.push({ x: b.x, z: b.z, hw: b.w / 2 + 0.5, hd: b.d / 2 + 0.5, rot: b.rot ?? 0 });
   }
-  // special/named buildings (from map.json) — same box treatment, so they move with the building
+  // special/named buildings (from map.json) - same box treatment, so they move with the building
   for (const s of (OV.specials ?? []) as { x: number; z: number; w?: number; d?: number; ry?: number }[]) {
     boxes.push({ x: s.x, z: s.z, hw: (s.w ?? 12) / 2 + 0.5, hd: (s.d ?? 11) / 2 + 0.5, rot: s.ry ?? 0 });
   }
   // ice rinks are solid (can't walk onto OR across the ice). One box matching the rink's true
-  // 20×14 visual footprint — NOT a bleeding circle grid, which used to over-cover by ~1.4u on
+  // 20×14 visual footprint - NOT a bleeding circle grid, which used to over-cover by ~1.4u on
   // every side and wall off the whole street beside the rink.
   for (const r of RINKS) {
     boxes.push({ x: r.x, z: r.z, hw: 10, hd: 7, rot: 0 });
@@ -309,24 +309,24 @@ export const OBSTACLES: Circle[] = (() => {
   for (const p of (OV.props ?? []) as { type: string; x: number; z: number }[]) {
     if (p.type === "tree") o.push({ x: p.x, z: p.z, r: 1.2 });
   }
-  // construction barrier at the bridge mouth — follows the BRIDGE anchor (just in front of it)
+  // construction barrier at the bridge mouth - follows the BRIDGE anchor (just in front of it)
   for (const dz of [-4, 0, 4]) o.push({ x: BRIDGE.x - 10, z: BRIDGE.z + dz, r: 2.4 });
   // Christmas market: big tree + stalls are solid (stalls from map.json)
   o.push({ x: 4, z: -14, r: 3.4 }); // Christmas tree
   for (const s of STALLS) {
     o.push({ x: s.x, z: s.z, r: 2.2 }); // the stall counter itself
     // the vendor stands in front of the counter (local offset z=+2.6, rotated by the
-    // stall's ry) — a solid NPC so you can't walk through them
+    // stall's ry) - a solid NPC so you can't walk through them
     o.push({ x: s.x + Math.sin(s.ry) * 2.6, z: s.z + Math.cos(s.ry) * 2.6, r: 0.6 });
   }
-  // pedestrians are solid — colliders sampled along each walker's path so you can't cross them
+  // pedestrians are solid - colliders sampled along each walker's path so you can't cross them
   for (const w of WALKERS) {
     for (let t = 0; t <= 1; t += 0.25) o.push({ x: w.ax + (w.bx - w.ax) * t, z: w.az + (w.bz - w.az) * t, r: 0.8 });
   }
   // (ice rinks are handled as exact box colliders in OBSTACLE_BOXES, above)
-  // busy road in front of the museum — a barrier so Marco can't cross the traffic (just south of the road)
+  // busy road in front of the museum - a barrier so Marco can't cross the traffic (just south of the road)
   for (let x = -16; x <= 24; x += 3) o.push({ x, z: -95, r: 1.8 });
-  // HARD RIVER BARRIER — a solid wall of colliders along the near (west) bank of every river,
+  // HARD RIVER BARRIER - a solid wall of colliders along the near (west) bank of every river,
   // so Marco can NEVER cross to the far bank, even if a walkable zone is widened in the editor.
   for (const rv of RIVERS) {
     const edge = rv.x - rv.w / 2 - 1.5; // just in front of the west embankment
@@ -353,7 +353,7 @@ export const INSIDE_OBSTACLES: Circle[] = [
   { x: -12, z: 12, r: 1.8 }, // suit shelf
   { x: -8, z: 9.5, r: 1.3 }, { x: 2.5, z: 12, r: 1.3 }, { x: 13, z: 12, r: 1.3 },
   { x: 12, z: 18, r: 2.2 }, // fitting booth
-  // static people — the moving shoppers stay non-solid so they never trap themselves
+  // static people - the moving shoppers stay non-solid so they never trap themselves
   { x: -10, z: -13, r: 0.5 }, // waitress
   { x: 12, z: 15.5, r: 0.5 }, // menswear shopper (now by the fitting room)
   { x: 12.5, z: -13, r: 0.5 }, // barista (COFFEE_BAR + offset)
@@ -472,7 +472,7 @@ export function step(s: GameState, inp: Input, dt: number) {
       }
     }
     // Snowstorm "don't go this way" regions. Trigger on pos OR the attempted `next` with a small
-    // margin — map-editor storms often only clip the walkable zone in a thin sliver, and
+    // margin - map-editor storms often only clip the walkable zone in a thin sliver, and
     // constrain() keeps Marco's body just outside it; pressing INTO the storm must still count.
     const inStorm = inStormRect(s.pos, 1) || inStormRect(next, 1);
     if (inStorm) {
@@ -504,7 +504,7 @@ export function step(s: GameState, inp: Input, dt: number) {
       s.stage = "failed";
     }
   }
-  // "inside" movement has no automatic triggers — interactions are explicit.
+  // "inside" movement has no automatic triggers - interactions are explicit.
 }
 
 // --- Pure stage transitions / interactions (called from the UI) ---

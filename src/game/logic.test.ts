@@ -38,7 +38,7 @@ describe("location pick", () => {
   });
 });
 
-describe("cookies — select/deselect, confirm the right two", () => {
+describe("cookies - select/deselect, confirm the right two", () => {
   it("toggle adds then removes a sweet", () => {
     const s = newGame();
     enterShop(s);
@@ -130,7 +130,7 @@ describe("outdoor route geometry", () => {
     expect(s.pos.x).toBeGreaterThan(-2); // pushed back out of the storm
     expect(s.stage).toBe("run"); // not a failure, just a setback
   });
-  it("the tram is deadly — standing on its path fails the run", () => {
+  it("the tram is deadly - standing on its path fails the run", () => {
     const s = newGame();
     s.stage = "run";
     s.clock = 0;
@@ -159,14 +159,14 @@ describe("outdoor route geometry", () => {
     expect(s2.pos.x).toBeCloseTo(START.x, 1);
     expect(s2.pos.z).toBeCloseTo(START.z, 1);
   });
-  it("a wide, shallow building blocks only its footprint — you can pass in the free space beside it", () => {
+  it("a wide, shallow building blocks only its footprint - you can pass in the free space beside it", () => {
     const zone = { x0: -50, x1: 50, z0: -50, z1: 50 };
     // 20-wide × 8-deep building centred at origin → box half-extents ~10.5 × 4.5
     const box = { x: 0, z: 0, hw: 10.5, hd: 4.5, rot: 0 };
     // walking straight through the centre is blocked (stays put)
     const through = constrain({ x: 0, z: -8 }, { x: 0, z: 0 }, [zone], [], [box]);
     expect(Math.abs(through.z)).toBeGreaterThan(4); // never reaches the centre
-    // but the lane 8u to the side (beyond hd) is clear — a circle collider would have walled it
+    // but the lane 8u to the side (beyond hd) is clear - a circle collider would have walled it
     const beside = constrain({ x: 0, z: 8 }, { x: 5, z: 8 }, [zone], [], [box]);
     expect(beside.x).toBeCloseTo(5, 1); // moved freely past, not blocked
   });
@@ -196,7 +196,7 @@ describe("outdoor route geometry", () => {
       }
       if (moved) { expect(felt).toBe(true); return; } // this storm is reachable → it must chill
     }
-    // If no storm was reachable at all, the test is vacuous for this map — still a pass.
+    // If no storm was reachable at all, the test is vacuous for this map - still a pass.
   });
 });
 
