@@ -254,7 +254,7 @@ export default function Game() {
           >
             Confirmar
           </button>
-          <button className="hud-btn mt-1" onClick={() => setPanel({ kind: "none" })}>Regresar</button>
+          <button className="hud-btn mt-1" onClick={() => setPanel({ kind: "none" })}>Cerrar</button>
         </Dialog>
       )}
 
@@ -306,7 +306,7 @@ export default function Game() {
           >
             Prepáralo ☕
           </button>
-          <button className="hud-btn mt-1" onClick={() => setPanel({ kind: "none" })}>Regresar</button>
+          <button className="hud-btn mt-1" onClick={() => setPanel({ kind: "none" })}>Cerrar</button>
         </Dialog>
       )}
 
@@ -325,7 +325,7 @@ export default function Game() {
               {s.label}
             </button>
           ))}
-          <button className="hud-btn mt-2" onClick={() => setPanel({ kind: "none" })}>Regresar</button>
+          <button className="hud-btn mt-2" onClick={() => setPanel({ kind: "none" })}>Cerrar</button>
         </Dialog>
       )}
 

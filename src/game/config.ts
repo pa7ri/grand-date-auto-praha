@@ -27,7 +27,7 @@ export const BARISTA_NAME = "Lukáš";
 export const WAITRESS_NAME = "Tereza";
 
 // Cookies (bakery shelf) — the waitress greets you here
-export const WAITRESS_INTRO = `${WAITRESS_NAME}: "¡Hola! Todo está recién salido del horno. Toma lo que a ${HER_NAME} le encante."`;
+export const WAITRESS_INTRO = `${WAITRESS_NAME}: "¡Hola! Todo está recién salido del horno."`;
 export const SWEET_PROMPT = "Elige NUESTROS dos favoritos (uno de él, uno de ella), luego confirma.";
 export const SWEET_WRONG = "No son exactamente sus favoritos — inténtalo de nuevo.";
 export const SWEET_DONE = "Cronut de frambuesa y crema de limón Y galletas de chocolate blanco y limón. Se va a derretir. ✓";

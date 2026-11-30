@@ -243,7 +243,7 @@ export const SWEETS: Sweet[] = [
   { id: "pudding", label: "Pudding", correct: false },
   { id: "vanilla-icecream", label: "Helado de vainilla", correct: false },
   { id: "white-choc-lemon", label: "Galletas de chocolate blanco y limón", correct: true }, // hers
-  { id: "choco-bar", label: "Barra de chocolate", correct: false },
+  { id: "choco-bar", label: "Chocolatina", correct: false },
 ];
 export const CORRECT_SWEETS = SWEETS.filter((s) => s.correct).map((s) => s.id);
 
