@@ -764,7 +764,7 @@ function IceRink({ x, z, heroPos }: { x: number; z: number; heroPos?: Vec | unde
 // Billboarded speech bubble for the penguin (world-space proximity).
 function RinkBubble({ heroPos, at }: { heroPos?: Vec | undefined; at: Vec }) {
   const b = useRef<THREE.Group>(null);
-  const say = "Skates for two? Tickets, please! ...flipper, actually. 🐧";
+  const say = "¿Patines para dos? ¡Los boletos, por favor! ...una aleta, en realidad. 🐧";
   useFrame(() => { if (b.current) b.current.visible = !!heroPos && (heroPos.x - at.x) ** 2 + (heroPos.z - at.z) ** 2 < 64; });
   return (
     <Billboard ref={b} position={[0, 2.5, 0]} visible={false} follow>
@@ -1688,7 +1688,7 @@ function ShopInterior({ game }: { game: GameState }) {
       </group>
 
       {/* the waitress at the sweet station */}
-      <NPC x={-10} z={-13} ry={0} shirt={MS.green} pants="#39414d" hair="#4a3020" skin="#e7b892" heroPos={game.pos} say="Fresh out the oven, lásko!" />
+      <NPC x={-10} z={-13} ry={0} shirt={MS.green} pants="#39414d" hair="#4a3020" skin="#e7b892" heroPos={game.pos} say="¡Recién salido del horno, lásko!" />
 
       {/* back counter against the west wall */}
       <mesh position={[-13, 1.1, -8]} castShadow receiveShadow><boxGeometry args={[3, 2.2, 10]} /><meshStandardMaterial color={MS.wood} roughness={0.6} /></mesh>
@@ -1735,7 +1735,7 @@ function ShopInterior({ game }: { game: GameState }) {
       <CafeTable x={6} z={0.5} ry={-0.2} seats={[{ top: "#7a6f9a" }]} treat="coffee" />
       <CafeTable x={13} z={0.5} ry={0.25} seats={[{ top: "#b08a4a", hair: "#1c1209" }, { top: "#4a6b74", hair: "#3b2717" }]} treat="sweet" />
       {/* a patron queuing at the bar */}
-      <NPC x={9} z={-8.2} ry={Math.PI} shirt="#55707f" pants="#2e333b" hair="#2a1c12" heroPos={game.pos} say="One flat white, please!" />
+      <NPC x={9} z={-8.2} ry={Math.PI} shirt="#55707f" pants="#2e333b" hair="#2a1c12" heroPos={game.pos} say="¡Un flat white, por favor!" />
       {/* shoppers strolling through the café */}
       <WalkingNPC a={[-2, -2]} b={[8, -5]} shirt="#7a6f9a" pants="#2e333b" hair="#2a1c12" />
       <WalkingNPC a={[14, -6]} b={[14, 0]} shirt="#6b7f5a" pants="#39414d" hair="#4a3020" speed={1.2} />
@@ -1760,14 +1760,14 @@ function ShopInterior({ game }: { game: GameState }) {
         ))}
       </group>
       {/* a man browsing menswear */}
-      <NPC x={12} z={15.5} ry={Math.PI} shirt="#6b7f74" pants="#39414d" hair="#2a1c12" heroPos={game.pos} say="Trying this on — the navy's sharp!" />
+      <NPC x={12} z={15.5} ry={Math.PI} shirt="#6b7f74" pants="#39414d" hair="#2a1c12" heroPos={game.pos} say="Me lo estoy probando — ¡el azul marino se ve elegante!" />
 
       {/* WOMEN'S (centre) */}
       <FancyText position={[0, 5.6, 6.6]} size={0.4} color={MS.green}>WOMENSWEAR</FancyText>
       <ClothingRail x={0} z={9} colors={["#8a5a6a", "#b58aa0", "#55707f", "#c2a36a", "#7a6f9a"]} />
       <ClothesTable x={2.5} z={12} colors={["#b58aa0", "#8a5a6a", "#6b7f74"]} />
       {/* a woman shopper holding up a dress */}
-      <NPC x={-2} z={12} ry={2.6} shirt="#b58aa0" pants="#8a5a6a" dress hair="#3b2717" heroPos={game.pos} say="Love this dress!" />
+      <NPC x={-2} z={12} ry={2.6} shirt="#b58aa0" pants="#8a5a6a" dress hair="#3b2717" heroPos={game.pos} say="¡Me encanta este vestido!" />
 
       {/* KIDS (east) */}
       <FancyText position={[12, 5.2, 6.6]} size={0.4} color={MS.green}>KIDSWEAR</FancyText>

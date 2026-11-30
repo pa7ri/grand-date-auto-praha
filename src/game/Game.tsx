@@ -16,7 +16,7 @@ import {
 
 // Emoji "images" for the sweet grid (image-driven selection, no external assets).
 const SWEET_EMOJI: Record<string, string> = {
-  "pistachio-croissant": "🥐",
+  "pistachio-croissant": "🍩",
   "sprinkle-muffin": "🧁",
   "pudding": "🍮",
   "vanilla-icecream": "🍦",

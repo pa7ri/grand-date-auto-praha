@@ -77,17 +77,17 @@ export const SHOPS: Shop[] = (OV.shops as Shop[] | undefined) ?? [
 export type Stall = { x: number; z: number; ry: number; goods: string; sign: string; say: string; canopy: string; vendor: string };
 const QR = Math.PI / 2;
 export const STALLS: Stall[] = (OV.stalls as Stall[] | undefined) ?? [
-  { x: -9, z: 0, ry: -QR, goods: "wine", sign: "SVAŘÁK", say: "Svařák? Hot wine, lásko!", canopy: "#b4302a", vendor: "#7a2d22" },
+  { x: -9, z: 0, ry: -QR, goods: "wine", sign: "SVAŘÁK", say: "¿Svařák? ¡Vino caliente, lásko!", canopy: "#b4302a", vendor: "#7a2d22" },
   { x: -9, z: 9, ry: -QR, goods: "trdelnik", sign: "TRDELNÍK", say: "Trdelník, čerstvý!", canopy: "#1f6f4a", vendor: "#245a3a" },
-  { x: -9, z: 18, ry: -QR, goods: "klobasa", sign: "KLOBÁSA A CHLÉB", say: "Klobása s chlebem? Big one!", canopy: "#c9a05a", vendor: "#5a3620" },
+  { x: -9, z: 18, ry: -QR, goods: "klobasa", sign: "KLOBÁSA A CHLÉB", say: "Klobása s chlebem? ¡Bien grande!", canopy: "#c9a05a", vendor: "#5a3620" },
   { x: -9, z: 27, ry: -QR, goods: "cocoa", sign: "HORKÁ ČOKOLÁDA", say: "Bombardino nebo horká čokoláda?", canopy: "#2a5f8f", vendor: "#3a4a7a" },
-  { x: 17, z: 0, ry: QR, goods: "gingerbread", sign: "PERNÍK", say: "Veselé Vánoce! Gingerbread?", canopy: "#1f6f4a", vendor: "#5a3d6a" },
-  { x: 17, z: 9, ry: QR, goods: "ornaments", sign: "OZDOBY", say: "Handmade ornaments here!", canopy: "#b4302a", vendor: "#8a5a2a" },
-  { x: 17, z: 18, ry: QR, goods: "globes", sign: "RUKAVICE & GLÓBY", say: "Warm mittens, snow globes!", canopy: "#8a5aa0", vendor: "#2a5f8f" },
-  { x: 17, z: 27, ry: QR, goods: "chestnuts", sign: "KAŠTANY", say: "Roasted chestnuts, warm you up!", canopy: "#b4302a", vendor: "#3a4a7a" },
+  { x: 17, z: 0, ry: QR, goods: "gingerbread", sign: "PERNÍK", say: "¡Veselé Vánoce! ¿Pan de jengibre?", canopy: "#1f6f4a", vendor: "#5a3d6a" },
+  { x: 17, z: 9, ry: QR, goods: "ornaments", sign: "OZDOBY", say: "¡Adornos hechos a mano aquí!", canopy: "#b4302a", vendor: "#8a5a2a" },
+  { x: 17, z: 18, ry: QR, goods: "globes", sign: "RUKAVICE & GLÓBY", say: "¡Guantes calientitos, bolas de nieve!", canopy: "#8a5aa0", vendor: "#2a5f8f" },
+  { x: 17, z: 27, ry: QR, goods: "chestnuts", sign: "KAŠTANY", say: "¡Castañas asadas, para entrar en calor!", canopy: "#b4302a", vendor: "#3a4a7a" },
   { x: 40, z: 50, ry: 0, goods: "chestnuts", sign: "KAŠTANY", say: "Horké kaštany!", canopy: "#1f6f4a", vendor: "#7a2d22" },
-  { x: 62, z: 50, ry: 0, goods: "wine", sign: "SVAŘÁK", say: "Svařák to warm the walk!", canopy: "#b4302a", vendor: "#2a5f8f" },
-  { x: 108, z: 50, ry: 0, goods: "trdelnik", sign: "TRDELNÍK", say: "One for the theatre?", canopy: "#b4302a", vendor: "#245a3a" },
+  { x: 62, z: 50, ry: 0, goods: "wine", sign: "SVAŘÁK", say: "¡Svařák para calentar el camino!", canopy: "#b4302a", vendor: "#2a5f8f" },
+  { x: 108, z: 50, ry: 0, goods: "trdelnik", sign: "TRDELNÍK", say: "¿Uno para el teatro?", canopy: "#b4302a", vendor: "#245a3a" },
   { x: 126, z: 50, ry: 0, goods: "ornaments", sign: "OZDOBY", say: "Ozdoby, krásné!", canopy: "#1f6f4a", vendor: "#5a3d6a" },
 ];
 
@@ -238,9 +238,9 @@ export const SHOP_CHOICES: ShopChoice[] = [
 // --- Sweets shelf: pick BOTH correct ones (his fav + hers). ---
 export type Sweet = { id: string; label: string; correct: boolean };
 export const SWEETS: Sweet[] = [
-  { id: "pistachio-croissant", label: "Croissant de pistacho", correct: true }, // his fav
+  { id: "pistachio-croissant", label: "Cronut de frambuesa y crema de limón", correct: true }, // his fav
   { id: "sprinkle-muffin", label: "Muffin con chispas", correct: false },
-  { id: "pudding", label: "Pudín", correct: false },
+  { id: "pudding", label: "Pudding", correct: false },
   { id: "vanilla-icecream", label: "Helado de vainilla", correct: false },
   { id: "white-choc-lemon", label: "Galletas de chocolate blanco y limón", correct: true }, // hers
   { id: "choco-bar", label: "Barra de chocolate", correct: false },
@@ -313,7 +313,12 @@ export const OBSTACLES: Circle[] = (() => {
   for (const dz of [-4, 0, 4]) o.push({ x: BRIDGE.x - 10, z: BRIDGE.z + dz, r: 2.4 });
   // Christmas market: big tree + stalls are solid (stalls from map.json)
   o.push({ x: 4, z: -14, r: 3.4 }); // Christmas tree
-  for (const s of STALLS) o.push({ x: s.x, z: s.z, r: 2.2 });
+  for (const s of STALLS) {
+    o.push({ x: s.x, z: s.z, r: 2.2 }); // the stall counter itself
+    // the vendor stands in front of the counter (local offset z=+2.6, rotated by the
+    // stall's ry) — a solid NPC so you can't walk through them
+    o.push({ x: s.x + Math.sin(s.ry) * 2.6, z: s.z + Math.cos(s.ry) * 2.6, r: 0.6 });
+  }
   // pedestrians are solid — colliders sampled along each walker's path so you can't cross them
   for (const w of WALKERS) {
     for (let t = 0; t <= 1; t += 0.25) o.push({ x: w.ax + (w.bx - w.ax) * t, z: w.az + (w.bz - w.az) * t, r: 0.8 });

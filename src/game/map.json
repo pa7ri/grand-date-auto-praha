@@ -379,7 +379,7 @@
       "ry": -1.5707963267948966,
       "goods": "wine",
       "sign": "SVAŘÁK",
-      "say": "Svařák? Hot wine, lásko!",
+      "say": "¿Svařák? ¡Vino caliente, lásko!",
       "canopy": "#b4302a",
       "vendor": "#7a2d22"
     },
@@ -399,7 +399,7 @@
       "ry": -1.5707963267948966,
       "goods": "klobasa",
       "sign": "KLOBÁSA A CHLÉB",
-      "say": "Klobása s chlebem? Big one!",
+      "say": "Klobása s chlebem? ¡Bien grande!",
       "canopy": "#c9a05a",
       "vendor": "#5a3620"
     },
@@ -419,7 +419,7 @@
       "ry": 1.5707963267948966,
       "goods": "gingerbread",
       "sign": "PERNÍK",
-      "say": "Veselé Vánoce! Gingerbread?",
+      "say": "¡Veselé Vánoce! ¿Pan de jengibre?",
       "canopy": "#1f6f4a",
       "vendor": "#5a3d6a"
     },
@@ -429,7 +429,7 @@
       "ry": 1.5707963267948966,
       "goods": "ornaments",
       "sign": "OZDOBY",
-      "say": "Handmade ornaments here!",
+      "say": "¡Adornos hechos a mano aquí!",
       "canopy": "#b4302a",
       "vendor": "#8a5a2a"
     },
@@ -439,7 +439,7 @@
       "ry": 1.5707963267948966,
       "goods": "globes",
       "sign": "RUKAVICE & GLÓBY",
-      "say": "Warm mittens, snow globes!",
+      "say": "¡Guantes calientitos, bolas de nieve!",
       "canopy": "#8a5aa0",
       "vendor": "#2a5f8f"
     },
@@ -449,7 +449,7 @@
       "ry": 1.5707963267948966,
       "goods": "chestnuts",
       "sign": "KAŠTANY",
-      "say": "Roasted chestnuts, warm you up!",
+      "say": "¡Castañas asadas, para entrar en calor!",
       "canopy": "#b4302a",
       "vendor": "#3a4a7a"
     },
@@ -469,7 +469,7 @@
       "ry": 0,
       "goods": "wine",
       "sign": "SVAŘÁK",
-      "say": "Svařák to warm the walk!",
+      "say": "¡Svařák para calentar el camino!",
       "canopy": "#b4302a",
       "vendor": "#2a5f8f"
     },
@@ -479,7 +479,7 @@
       "ry": 0,
       "goods": "trdelnik",
       "sign": "TRDELNÍK",
-      "say": "One for the theatre?",
+      "say": "¿Uno para el teatro?",
       "canopy": "#583400",
       "vendor": "#245a3a"
     },
