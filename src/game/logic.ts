@@ -57,6 +57,11 @@ const DEFAULT_ZONES: Zone[] = [
 ];
 export const ZONES: Zone[] = (OV.zones as Zone[] | undefined) ?? DEFAULT_ZONES;
 export const ROADS: Road[] = (OV.roads as Road[] | undefined) ?? [];
+// Edited road surfaces can extend beyond the original mission corridor.
+// Their visible asphalt must remain walkable instead of ending at a phantom wall.
+export const ROAD_ZONES: Zone[] = ROADS.filter((r) => r.kind === "road").map((r) => ({
+  x0: r.x - r.w / 2, x1: r.x + r.w / 2, z0: r.z - r.d / 2, z1: r.z + r.d / 2,
+}));
 export type Prop = { type: "tree" | "bench" | "lamp"; x: number; z: number; ry?: number };
 export const PROPS: Prop[] = (OV.props as Prop[] | undefined) ?? [];
 export type River = { x: number; z: number; w: number; d: number };
@@ -137,7 +142,7 @@ export const INSIDE_ZONES = [
 ];
 
 export function activeZones(stage: Stage) {
-  return stage === "inside" ? INSIDE_ZONES : [...ZONES, ...RAMP_ZONES];
+  return stage === "inside" ? INSIDE_ZONES : [...ZONES, ...ROAD_ZONES, ...RAMP_ZONES];
 }
 
 // Outdoor anchors (defaults; map.json may override any of them).
@@ -257,6 +262,12 @@ export const COFFEE_STEPS = [
   "Ponte creativo con el art latte",
 ];
 
+/** A wrong action keeps the completed preparation; only the next step advances. */
+export function advanceCoffeeStep(completed: number, stepIndex: number): number {
+  if (!Number.isInteger(completed) || completed < 0 || completed >= COFFEE_STEPS.length) return completed;
+  return stepIndex === completed ? completed + 1 : completed;
+}
+
 // --- Suit menu: one sharp choice is right for date night. ---
 export type Suit = { id: string; label: string; good: boolean };
 export const SUITS: Suit[] = [
@@ -282,7 +293,7 @@ export const OBSTACLE_BOXES: Box[] = (() => {
   // regular buildings (from map.json → BLOCKS) get a box collider ONLY where the building
   // actually reaches into a walkable zone. Buildings sitting just outside stay visual-only.
   const touchesZone = (x: number, z: number, r: number) =>
-    ZONES.some((zn) => x + r > zn.x0 && x - r < zn.x1 && z + r > zn.z0 && z - r < zn.z1);
+    activeZones("shopping").some((zn) => x + r > zn.x0 && x - r < zn.x1 && z + r > zn.z0 && z - r < zn.z1);
   for (const b of BLOCKS) {
     const r = Math.hypot(b.w, b.d) / 2 + 0.5; // circumscribed radius, for the cheap zone test only
     if (touchesZone(b.x, b.z, r)) boxes.push({ x: b.x, z: b.z, hw: b.w / 2 + 0.5, hd: b.d / 2 + 0.5, rot: b.rot ?? 0 });
@@ -297,20 +308,20 @@ export const OBSTACLE_BOXES: Box[] = (() => {
   for (const r of RINKS) {
     boxes.push({ x: r.x, z: r.z, hw: 10, hd: 7, rot: 0 });
   }
+  // Match the narrow visible construction fence, rather than circles spilling into the road.
+  boxes.push({ x: BRIDGE.x - 10, z: BRIDGE.z, hw: 0.6, hd: 4.6, rot: 0 });
   return boxes;
 })();
 export const OBSTACLES: Circle[] = (() => {
   const o: Circle[] = [];
   o.push({ x: STATUE.x, z: STATUE.z, r: 3.5 }); // statue plinth
-  o.push({ x: ROUNDABOUT.x, z: ROUNDABOUT.z, r: 5 }); // roundabout island
+  o.push({ x: ROUNDABOUT.x, z: ROUNDABOUT.z, r: 3.8 }); // raised island, not the flat road ring
   // street-1 median trees
-  for (const z of [-78, -30, 42]) for (const d of [-4, 4]) o.push({ x: 4, z: z + d, r: 1.2 });
+  for (const z of [-78, -30, 42]) for (const d of [-4, 4]) o.push({ x: 4, z: z + d, r: 0.55 });
   // placed props: trees are solid, benches are low enough to ignore
   for (const p of (OV.props ?? []) as { type: string; x: number; z: number }[]) {
-    if (p.type === "tree") o.push({ x: p.x, z: p.z, r: 1.2 });
+    if (p.type === "tree") o.push({ x: p.x, z: p.z, r: 0.55 });
   }
-  // construction barrier at the bridge mouth - follows the BRIDGE anchor (just in front of it)
-  for (const dz of [-4, 0, 4]) o.push({ x: BRIDGE.x - 10, z: BRIDGE.z + dz, r: 2.4 });
   // Christmas market: big tree + stalls are solid (stalls from map.json)
   o.push({ x: 4, z: -14, r: 3.4 }); // Christmas tree
   for (const s of STALLS) {
@@ -319,13 +330,8 @@ export const OBSTACLES: Circle[] = (() => {
     // stall's ry) - a solid NPC so you can't walk through them
     o.push({ x: s.x + Math.sin(s.ry) * 2.6, z: s.z + Math.cos(s.ry) * 2.6, r: 0.6 });
   }
-  // pedestrians are solid - colliders sampled along each walker's path so you can't cross them
-  for (const w of WALKERS) {
-    for (let t = 0; t <= 1; t += 0.25) o.push({ x: w.ax + (w.bx - w.ax) * t, z: w.az + (w.bz - w.az) * t, r: 0.8 });
-  }
+  // Moving pedestrians are visual: their entire route must not become stationary obstacles.
   // (ice rinks are handled as exact box colliders in OBSTACLE_BOXES, above)
-  // busy road in front of the museum - a barrier so Marco can't cross the traffic (just south of the road)
-  for (let x = -16; x <= 24; x += 3) o.push({ x, z: -95, r: 1.8 });
   // HARD RIVER BARRIER - a solid wall of colliders along the near (west) bank of every river,
   // so Marco can NEVER cross to the far bank, even if a walkable zone is widened in the editor.
   for (const rv of RIVERS) {
@@ -416,9 +422,10 @@ export function newGame(): GameState {
   };
 }
 
-export type Input = { fwd: number; turn: number; sprint: boolean };
+export type Input = { fwd: number; turn: number; sprint: boolean; paused?: boolean };
 
 export function step(s: GameState, inp: Input, dt: number) {
+  if (inp.paused) { s.speed = 0; return; }
   s.toastT = Math.max(0, s.toastT - dt);
   s.clock += dt; // always advancing, so the tram keeps rolling in every stage
   // Movement is allowed outdoors (shopping / run) and indoors (inside).

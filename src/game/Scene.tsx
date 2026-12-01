@@ -916,7 +916,7 @@ function City({ game }: { game: GameState }) {
       {TRAM_LINES.map((line, i) => <TramRails key={`r${i}`} line={line} />)}
       {TRAM_LINES.map((line, i) => <Tram key={`t${i}`} game={game} line={line} />)}
       <Museum />
-      {/* busy road right in front of the museum - fast cars L→R; Marco can't cross (barrier below) */}
+      {/* busy road right in front of the museum - fast cars L→R */}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.02, -99]} receiveShadow><planeGeometry args={[90, 7]} /><meshStandardMaterial color="#3a4048" roughness={1} polygonOffset polygonOffsetFactor={-2} /></mesh>
       {[0, 0.33, 0.66].map((ph, i) => <Car key={i} from={-44} to={44} z={-97.6} speed={26} phase={ph} color={["#9a2d2d", "#2d4a7a", "#d8c060"][i]!} />)}
       {[0.15, 0.5, 0.82].map((ph, i) => <Car key={`b${i}`} from={-44} to={44} z={-100.4} speed={24} phase={ph} color={["#3a6a4a", "#7a4a2a", "#5a5a66"][i]!} />)}
@@ -1852,7 +1852,7 @@ export function World({ game, input, onReady }: { game: GameState; input: { curr
           {game.stage === "run" && <Marker x={THEATRE.x} z={THEATRE.z} color="#ff4fa0" />}
         </>
       )}
-      <Person groupRef={hero} speedRef={speed} shirt={suited ? "#162447" : "#d9534a"} pants={suited ? "#162447" : "#3b5b8c"} />
+      <Person groupRef={hero} speedRef={speed} shirt={suited ? "#243e70" : "#d9534a"} pants={suited ? "#243e70" : "#3b5b8c"} />
       {inside && !game.got.cookies && <Marker x={BAKERY_SHELF.x} z={BAKERY_SHELF.z} color="#ffd23f" />}
       {inside && game.got.cookies && !game.got.coffee && <Marker x={COFFEE_BAR.x} z={COFFEE_BAR.z} color="#ffd23f" />}
       {inside && game.got.cookies && game.got.coffee && !game.got.suit && <Marker x={SUIT_RACK.x} z={SUIT_RACK.z} color="#ffd23f" />}

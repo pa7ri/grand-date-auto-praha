@@ -23,6 +23,11 @@ import {
   STORMS,
   START,
   constrain,
+  advanceCoffeeStep,
+  COFFEE_STEPS,
+  activeZones,
+  OBSTACLES,
+  OBSTACLE_BOXES,
 } from "./logic";
 
 const idle = { fwd: 0, turn: 0, sprint: false };
@@ -76,6 +81,12 @@ describe("cookies - select/deselect, confirm the right two", () => {
 });
 
 describe("coffee and suit", () => {
+  it("advances coffee only in preparation order, without losing completed steps", () => {
+    expect(advanceCoffeeStep(0, 4)).toBe(0);
+    expect(advanceCoffeeStep(2, 1)).toBe(2);
+    expect(advanceCoffeeStep(2, 2)).toBe(3);
+    expect(advanceCoffeeStep(COFFEE_STEPS.length, COFFEE_STEPS.length)).toBe(COFFEE_STEPS.length);
+  });
   it("finishing coffee sets the flag", () => {
     const s = newGame();
     finishCoffee(s);
@@ -114,6 +125,26 @@ describe("exit → timed run", () => {
 });
 
 describe("outdoor route geometry", () => {
+  it("can cross a pedestrian route without hitting its invisible sampled path", () => {
+    const prev = { x: 59, z: 57 };
+    const next = { x: 60, z: 57 };
+    expect(constrain(prev, next, activeZones("run"), OBSTACLES, OBSTACLE_BOXES)).toEqual(next);
+  });
+  it("can continue along visible roads beyond the original corridor", () => {
+    const prev = { x: 150, z: 9.5 };
+    const next = { x: 150, z: 8 };
+    expect(constrain(prev, next, activeZones("shopping"), OBSTACLES, OBSTACLE_BOXES)).toEqual(next);
+  });
+  it("does not move or advance the run timer while a minigame is open", () => {
+    const s = newGame();
+    s.stage = "run";
+    s.speed = 10;
+    const before = { ...s.pos };
+    step(s, { fwd: 1, turn: 1, sprint: true, paused: true }, 1);
+    expect(s.pos).toEqual(before);
+    expect(s.timeLeft).toBe(RUN_SECONDS);
+    expect(s.speed).toBe(0);
+  });
   it("run timer is 75 seconds", () => {
     expect(RUN_SECONDS).toBe(75);
   });

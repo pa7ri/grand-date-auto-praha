@@ -34,9 +34,25 @@ export const SWEET_DONE = "Cronut de frambuesa y crema de limón Y galletas de c
 
 // Coffee (La Marzocco) - the newbie barista can't do it, so Marco steps in
 export const BARISTA_INTRO = `${BARISTA_NAME}: "Ehh... es mi primer día y NO tengo idea de cómo usar esta La Marzocco. ¿Puedes hacerlo tú?!"`;
-export const COFFEE_INTRO = "Muy bien, prepara un latte impecable. Toca los pasos en el orden correcto.";
-export const COFFEE_WRONG = "Eso está fuera de orden. Un verdadero barista no lo haría. Empieza de nuevo.";
-export const COFFEE_DONE = "Un latte perfecto, con hojita y todo. ☕ ✓";
+export const COFFEE_INTRO = "Prepara un flat white para Patri. Toca cada utensilio en el orden correcto y mira cómo toma forma tu café.";
+export const COFFEE_WRONG = "Todavía no. Tu progreso está guardado; prueba otro utensilio o pide una pista.";
+export const COFFEE_DONE = "Un flat white perfecto, con hojita y todo. ☕ ✓";
+export const COFFEE_HINTS = [
+  "Empieza por moler los granos frescos.",
+  "Prensa el café para que el agua pase de manera uniforme.",
+  "Encaja el portafiltro en la máquina.",
+  "Extrae el espresso: esta es la base de tu flat white.",
+  "Vaporiza la leche hasta conseguir una microespuma suave.",
+  "Vierte la leche y dibuja una hojita para terminar.",
+];
+export const COFFEE_FEEDBACK = [
+  "Granos molidos. ¡Qué aroma!",
+  "Café prensado, listo para la máquina.",
+  "Portafiltro colocado. Todo listo para extraer.",
+  "Un espresso recién hecho. Ahora falta la leche.",
+  "Leche sedosa, con microespuma fina.",
+  "¡La hojita quedó perfecta! Tu flat white está listo.",
+];
 
 // Suit (fitting room)
 export const SUIT_PROMPT = "Cita en el Teatro Nacional. ¿Qué te vas a poner?";

@@ -2,14 +2,17 @@ import { useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { World } from "./Scene";
 import MapEditor from "./MapEditor";
+import Joystick from "./Joystick";
+import CoffeeMinigame from "./CoffeeMinigame";
+import { radarOffset } from "./controls";
 import {
   HERO_NAME, HER_NAME, FINAL_MESSAGE, ENDING_PAGES, INTRO_PAGES, LOCATION_PROMPT, LOCATION_WRONG, LOCATION_RIGHT,
   SHOP_WELCOME, WAITRESS_INTRO, SWEET_PROMPT, SWEET_WRONG, SWEET_DONE,
-  BARISTA_INTRO, COFFEE_INTRO, COFFEE_WRONG, COFFEE_DONE, SUIT_PROMPT, SUIT_BAD, SUIT_GOOD,
+  COFFEE_INTRO, COFFEE_DONE, SUIT_PROMPT, SUIT_BAD, SUIT_GOOD,
 } from "./config";
 import {
   ITEMS, THEATRE, BAKERY_SHELF, COFFEE_BAR, SUIT_RACK, EXIT_DOOR, INTERACT_RADIUS,
-  SHOP_CHOICES, SWEETS, COFFEE_STEPS, SUITS,
+  SHOP_CHOICES, SWEETS, SUITS,
   newGame, objective, retryRun, beginShopping, pickLocation, toggleSweet, confirmSweets, finishCoffee, pickSuit, exitShop, dist,
   type Input,
 } from "./logic";
@@ -43,7 +46,8 @@ export default function Game() {
   const game = useRef(newGame()).current;
   const input = useRef<Input>({ fwd: 0, turn: 0, sprint: false });
   const keys = useRef(new Set<string>());
-  const touch = useRef({ fwd: 0, turn: 0 });
+  const touch = useRef<Input>({ fwd: 0, turn: 0, sprint: false });
+  const blocked = useRef(true);
   const [, setTick] = useState(0);
   const [ready, setReady] = useState(false);
 
@@ -52,41 +56,60 @@ export default function Game() {
   const [endPage, setEndPage] = useState(0);
   const [panel, setPanel] = useState<Panel>({ kind: "none" });
   const [line, setLine] = useState(""); // transient dialog feedback line
-  const [coffeeOrder, setCoffeeOrder] = useState<number[]>([]); // current drag order (indices into COFFEE_STEPS)
-  const dragFrom = useRef<number | null>(null);
+  const [coffeeProgress, setCoffeeProgress] = useState(0);
 
   const dialogOpen = game.stage === "intro" || panel.kind !== "none";
 
+  function syncInput() {
+    if (blocked.current) {
+      input.current = { fwd: 0, turn: 0, sprint: false, paused: true };
+      return;
+    }
+    const k = keys.current;
+    const keyboard = ["w", "s", "a", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].some((key) => k.has(key));
+    input.current = keyboard ? {
+      fwd: (k.has("w") || k.has("arrowup") ? 1 : 0) - (k.has("s") || k.has("arrowdown") ? 0.6 : 0),
+      turn: (k.has("a") || k.has("arrowleft") ? 1 : 0) - (k.has("d") || k.has("arrowright") ? 1 : 0),
+      sprint: k.has("shift"),
+    } : { ...touch.current };
+  }
+
+  function clearInput() {
+    keys.current.clear();
+    touch.current = { fwd: 0, turn: 0, sprint: false };
+    syncInput();
+    game.speed = 0;
+  }
+
+  function joystickChange(value: Input) {
+    touch.current = value;
+    syncInput();
+  }
+
   useEffect(() => {
-    const sync = () => {
-      const k = keys.current;
-      const f = (k.has("w") || k.has("arrowup") ? 1 : 0) - (k.has("s") || k.has("arrowdown") ? 0.6 : 0);
-      const t = (k.has("a") || k.has("arrowleft") ? 1 : 0) - (k.has("d") || k.has("arrowright") ? 1 : 0);
-      input.current = { fwd: f || touch.current.fwd, turn: t || touch.current.turn, sprint: k.has("shift") || touch.current.fwd > 0 };
-    };
     const down = (e: KeyboardEvent) => {
+      if (blocked.current) return;
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault();
       keys.current.add(e.key.toLowerCase());
-      if (e.key.toLowerCase() === "e") tryInteract();
-      sync();
+      if (e.key.toLowerCase() === "e" && !e.repeat) tryInteract();
+      syncInput();
     };
-    const up = (e: KeyboardEvent) => { keys.current.delete(e.key.toLowerCase()); sync(); };
+    const up = (e: KeyboardEvent) => { keys.current.delete(e.key.toLowerCase()); syncInput(); };
     window.addEventListener("keydown", down); window.addEventListener("keyup", up);
-    const id = setInterval(() => { sync(); setTick((n) => n + 1); }, 100);
+    window.addEventListener("blur", clearInput);
+    document.addEventListener("visibilitychange", clearInput);
+    const id = setInterval(() => setTick((n) => n + 1), 100);
     (window as unknown as { __game: unknown }).__game = game;
-    return () => { window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); clearInterval(id); };
+    return () => { window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); window.removeEventListener("blur", clearInput); document.removeEventListener("visibilitychange", clearInput); clearInterval(id); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [game]);
 
   // While a dialog is open, freeze movement so the hero doesn't wander.
   useEffect(() => {
-    if (dialogOpen) { keys.current.clear(); touch.current = { fwd: 0, turn: 0 }; input.current = { fwd: 0, turn: 0, sprint: false }; }
-  }, [dialogOpen]);
-
-  const hold = (fwd: number, turn: number) => ({
-    onPointerDown: () => { touch.current = { fwd: fwd || touch.current.fwd, turn: turn || touch.current.turn }; },
-    onPointerUp: () => { touch.current = { fwd: fwd ? 0 : touch.current.fwd, turn: turn ? 0 : touch.current.turn }; },
-    onPointerLeave: () => { touch.current = { fwd: fwd ? 0 : touch.current.fwd, turn: turn ? 0 : touch.current.turn }; },
-  });
+    blocked.current = dialogOpen || game.stage === "failed" || game.stage === "won";
+    clearInput();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dialogOpen, game.stage]);
 
   // Which interior station (if any) is the hero standing next to?
   function nearStation(): "sweets" | "coffee" | "suit" | "exit" | null {
@@ -99,16 +122,13 @@ export default function Game() {
   }
 
   function tryInteract() {
+    if (blocked.current) return;
     const near = nearStation();
     if (!near) return;
     if (near === "exit") { exitShop(game); game.toast = `¡Corre al Teatro Nacional, ${HER_NAME} te está esperando!`; game.toastT = 3; return; }
     setLine("");
-    if (near === "coffee") {
-      // shuffle the step cards for the drag-and-drop puzzle
-      const shuffled = COFFEE_STEPS.map((_, i) => i);
-      for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j]!, shuffled[i]!]; }
-      setCoffeeOrder(shuffled);
-    }
+    blocked.current = true;
+    clearInput();
     setPanel({ kind: near });
   }
 
@@ -117,13 +137,13 @@ export default function Game() {
   const near = nearStation();
 
   return (
-    <div className="relative h-screen w-full overflow-hidden bg-background select-none" data-scene-ready={ready ? "" : undefined}>
+    <div className="game-shell relative w-full overflow-hidden bg-background select-none" data-scene-ready={ready ? "" : undefined}>
       <Canvas shadows camera={{ fov: 60, near: 0.1, far: 400 }} dpr={[1, 1.5]}>
         <World game={game} input={input} onReady={() => setReady(true)} />
       </Canvas>
 
       {/* HUD */}
-      <div className="pointer-events-none absolute right-4 top-4 text-right">
+      <div className="game-player-hud pointer-events-none absolute text-right">
         <div className="gta-title text-3xl text-hud-money">{HERO_NAME.toUpperCase()}</div>
         {game.stage === "run" && (
           <div className={`gta-title text-5xl ${game.timeLeft < 15 ? "text-destructive" : "text-hud"}`}>
@@ -133,7 +153,7 @@ export default function Game() {
       </div>
 
       {mission > 0 && (
-        <div className="pointer-events-none absolute left-4 top-4 max-w-xs rounded-md bg-hud-panel p-3 text-hud">
+        <div className="game-mission-hud pointer-events-none absolute max-w-xs rounded-md bg-hud-panel p-3 text-hud">
           <div className="gta-title text-xl text-hud-money">Misión {mission} de 3</div>
           {game.stage === "pick-location" && <p className="mt-1 text-sm">Encuentra las mejores galletas de la ciudad.</p>}
           {game.stage === "shopping" && <p className="mt-1 text-sm">Llega a Marks &amp; Spencer: camina hacia el marcador de la puerta.</p>}
@@ -159,9 +179,9 @@ export default function Game() {
 
       {/* Interaction prompt */}
       {!dialogOpen && near && (
-        <div className="absolute inset-x-0 bottom-28 flex justify-center">
+        <div className="game-interact absolute flex justify-center">
           <button className="hud-cta" onClick={tryInteract}>
-            {near === "exit" ? "Salir de la tienda" : near === "sweets" ? "Ver la panadería" : near === "coffee" ? "Preparar el café" : "Elegir un traje"} <span className="opacity-70">(E)</span>
+            {near === "exit" ? "Salir de la tienda" : near === "sweets" ? "Ver la panadería" : near === "coffee" ? "Preparar el café" : "Elegir un traje"} <span className="hidden opacity-70 md:inline">(E)</span>
           </button>
         </div>
       )}
@@ -170,10 +190,7 @@ export default function Game() {
 
       {/* Touch controls */}
       {!dialogOpen && (game.stage === "shopping" || game.stage === "run" || game.stage === "inside") && (
-        <div className="absolute bottom-6 right-6 grid grid-cols-3 gap-2 md:hidden">
-          <span /><button className="hud-btn" {...hold(1, 0)}>▲</button><span />
-          <button className="hud-btn" {...hold(0, 1)}>◀</button><span /><button className="hud-btn" {...hold(0, -1)}>▶</button>
-        </div>
+        <Joystick onChange={joystickChange} />
       )}
 
       {/* === Intro (paged briefing) === */}
@@ -192,7 +209,7 @@ export default function Game() {
           >
             {introPage < INTRO_PAGES.length - 1 ? "Siguiente" : "¡Vamos!"}
           </button>
-          {introPage === 0 && <p className="mt-4 text-xs text-hud opacity-60">W/↑ caminar · A/D girar · Shift correr · E interactuar</p>}
+          {introPage === 0 && <p className="mt-4 text-xs text-hud opacity-60"><span className="desktop-control-help">W/↑ caminar · A/D girar · Shift correr · E interactuar</span><span className="mobile-control-help">Desliza el joystick para moverte. Toca los avisos para interactuar.</span></p>}
         </Screen>
       )}
 
@@ -258,55 +275,15 @@ export default function Game() {
         </Dialog>
       )}
 
-      {/* === Coffee minigame: drag the shuffled steps into the right order === */}
+      {/* === Coffee minigame: prepare the drink with touch-friendly tools === */}
       {panel.kind === "coffee" && (
-        <Dialog title="La Marzocco" body={line || COFFEE_INTRO}>
-          {!line && <p className="mb-1 rounded bg-black/20 p-2 text-xs italic text-hud">{BARISTA_INTRO}</p>}
-          <p className="mb-2 text-xs text-hud opacity-80">Pon los pasos en orden (1 → 6): arrastra, o usa ▲▼. Verde ✓ = lugar correcto.</p>
-          <ul className="flex flex-col gap-1">
-            {coffeeOrder.map((stepIdx, pos) => {
-              const right = stepIdx === pos; // this step is in its correct slot
-              const move = (dir: number) => setCoffeeOrder((o) => {
-                const j = pos + dir; if (j < 0 || j >= o.length) return o;
-                const n = [...o]; [n[pos], n[j]] = [n[j]!, n[pos]!]; return n;
-              });
-              return (
-                <li
-                  key={stepIdx}
-                  draggable
-                  onDragStart={() => (dragFrom.current = pos)}
-                  onDragOver={(e) => e.preventDefault()}
-                  onDrop={() => {
-                    const from = dragFrom.current; dragFrom.current = null;
-                    if (from === null || from === pos) return;
-                    setCoffeeOrder((o) => { const n = [...o]; const [m] = n.splice(from, 1); n.splice(pos, 0, m!); return n; });
-                    setLine("");
-                  }}
-                  className={`flex items-center gap-2 rounded border-2 px-3 py-2 text-sm text-hud transition ${right ? "border-emerald-500 bg-emerald-900/30" : "border-hud/30 bg-hud-panel"}`}
-                >
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-hud-money text-xs text-black">{pos + 1}</span>
-                  <span className="text-lg">{["⚙️", "🫓", "🔩", "☕", "🥛", "🎨"][stepIdx]}</span>
-                  <span className="flex-1 cursor-grab active:cursor-grabbing">{COFFEE_STEPS[stepIdx]}</span>
-                  {right && <span className="text-emerald-400">✓</span>}
-                  <span className="flex flex-col leading-none">
-                    <button className="px-1 text-xs opacity-70 hover:opacity-100" onClick={() => move(-1)}>▲</button>
-                    <button className="px-1 text-xs opacity-70 hover:opacity-100" onClick={() => move(1)}>▼</button>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-          <button
-            className="hud-cta mt-3"
-            onClick={() => {
-              const correct = coffeeOrder.every((v, i) => v === i);
-              if (correct) { finishCoffee(game); setPanel({ kind: "none" }); game.toast = COFFEE_DONE; game.toastT = 3; }
-              else setLine(COFFEE_WRONG);
-            }}
-          >
-            Prepáralo ☕
-          </button>
-          <button className="hud-btn mt-1" onClick={() => setPanel({ kind: "none" })}>Cerrar</button>
+        <Dialog title="La Marzocco · Flat white" body={COFFEE_INTRO}>
+          <CoffeeMinigame
+            completed={coffeeProgress}
+            onProgress={setCoffeeProgress}
+            onFinish={() => { finishCoffee(game); setPanel({ kind: "none" }); game.toast = COFFEE_DONE; game.toastT = 3; }}
+            onClose={() => setPanel({ kind: "none" })}
+          />
         </Dialog>
       )}
 
@@ -368,13 +345,25 @@ export default function Game() {
 }
 
 function Screen({ children }: { children: React.ReactNode }) {
-  return <div className="absolute inset-0 grid place-items-center bg-hud-overlay p-6 text-center"><div>{children}</div></div>;
+  return <div className="game-screen absolute inset-0 overflow-y-auto bg-hud-overlay text-center"><div>{children}</div></div>;
 }
 
 function Dialog({ title, body, children }: { title: string; body: string; children: React.ReactNode }) {
+  const dialog = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    dialog.current?.focus();
+    return () => { if (previous?.isConnected) previous.focus(); };
+  }, [title]);
   return (
-    <div className="absolute inset-0 grid place-items-center bg-hud-overlay p-6">
-      <div className="w-full max-w-md rounded-lg bg-hud-panel p-6 text-center">
+    <div className="game-dialog-overlay absolute inset-0 flex items-center justify-center bg-hud-overlay">
+      <div ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title} className="game-dialog w-full max-w-md overflow-y-auto rounded-lg bg-hud-panel text-center" onKeyDown={(e) => {
+        if (e.key !== "Tab") return;
+        const controls = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled), summary"));
+        const first = controls[0], last = controls[controls.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) { e.preventDefault(); last?.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+      }}>
         <div className="gta-title text-2xl text-hud-money gta-stroke">{title}</div>
         <p className="mx-auto mt-3 max-w-sm text-hud">{body}</p>
         <div className="mt-5 flex flex-col gap-2">{children}</div>
@@ -385,20 +374,13 @@ function Dialog({ title, body, children }: { title: string; body: string; childr
 
 function Radar({ px, pz, heading, tx, tz }: { px: number; pz: number; heading: number; tx: number; tz: number }) {
   const R = 60, scale = 0.6;
-  const dx = tx - px, dz = tz - pz;
-  // Project the world-space delta into the player's frame. Forward is
-  // (sin heading, cos heading) - the same vector step() moves the hero along -
-  // and right is (cos heading, -sin heading). The camera sits behind the hero
-  // looking forward, so forward maps to screen-up.
-  const sh = Math.sin(heading), ch = Math.cos(heading);
-  const right = dx * ch - dz * sh;
-  const forward = dx * sh + dz * ch;
-  let rx = right * scale, ry = -forward * scale; // screen: +x right, forward → up (−y)
+  const offset = radarOffset({ x: px, z: pz }, { x: tx, z: tz }, heading);
+  let rx = offset.x * scale, ry = offset.y * scale;
   const len = Math.hypot(rx, ry);
   if (len > R - 6) { rx = (rx / len) * (R - 6); ry = (ry / len) * (R - 6); }
   const isTheatre = tx === THEATRE.x;
   return (
-    <svg className="pointer-events-none absolute bottom-6 left-6" width={R * 2} height={R * 2}>
+    <svg className="game-radar pointer-events-none absolute" role="img" aria-label="Radar: dirección del objetivo" viewBox={`0 0 ${R * 2} ${R * 2}`} width={R * 2} height={R * 2}>
       <circle cx={R} cy={R} r={R - 2} className="fill-hud-radar stroke-hud" strokeWidth={3} />
       <polygon points={`${R},${R - 7} ${R - 5},${R + 5} ${R + 5},${R + 5}`} className="fill-hud" />
       <circle cx={R + rx} cy={R + ry} r={6} className={isTheatre ? "fill-hud-heart" : "fill-hud-money"} />
